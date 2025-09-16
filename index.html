@@ -1,0 +1,3195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="copyright" content="Copyright 2025 [Your Name]. All rights reserved." />
+  <meta name="description" content="Educational medical chatbot - For learning purposes only" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>AVATAR-CHAT-AI — Symbolic AI Medical Chatbot</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome (icons only) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+    /* ------------------------------
+       Core design tokens
+       ------------------------------ */
+    :root{
+      --bg:#0f1724;
+      --panel:#0b1220;
+      --card:#0d1a2b;
+      --muted:#9aa7bf;
+      --accent1:#6ee7b7; /* mint */
+      --accent2:#7dd3fc; /* sky */
+      --accent3:#f472b6; /* pink */
+      --glass: rgba(255,255,255,0.04);
+      --glass-2: rgba(255,255,255,0.02);
+      --radius: 14px;
+      --max-width: 980px;
+      --shadow: 0 8px 30px rgba(2,6,23,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+      font-synthesis: none;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: #0a0f1c;
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:24px;
+      box-sizing:border-box;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+      position:relative;
+    }
+
+    /* Dynamic animated background */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.2) 0%, transparent 50%),
+        linear-gradient(135deg, #0f1419 0%, #1a0b2e 25%, #16213e 50%, #0f1419 75%, #2d1b69 100%);
+      background-size: 200% 200%, 200% 200%, 200% 200%, 400% 400%;
+      animation: gradientShift 20s ease infinite;
+      z-index: -2;
+    }
+
+    @keyframes gradientShift {
+      0%, 100% {
+        background-position: 0% 50%, 100% 50%, 50% 0%, 0% 0%;
+      }
+      25% {
+        background-position: 100% 50%, 0% 50%, 0% 100%, 100% 0%;
+      }
+      50% {
+        background-position: 100% 100%, 0% 0%, 100% 50%, 50% 100%;
+      }
+      75% {
+        background-position: 0% 100%, 100% 0%, 50% 50%, 0% 50%;
+      }
+    }
+
+    /* Floating particles system */
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .particle {
+      position: absolute;
+      background: radial-gradient(circle, rgba(120, 219, 255, 0.4) 0%, rgba(120, 219, 255, 0.1) 50%, transparent 100%);
+      border-radius: 50%;
+      animation: float 15s infinite linear;
+    }
+
+    .particle:nth-child(1) {
+      width: 4px;
+      height: 4px;
+      left: 10%;
+      animation-delay: 0s;
+      animation-duration: 20s;
+    }
+
+    .particle:nth-child(2) {
+      width: 6px;
+      height: 6px;
+      left: 20%;
+      animation-delay: 2s;
+      animation-duration: 25s;
+      background: radial-gradient(circle, rgba(255, 119, 198, 0.3) 0%, rgba(255, 119, 198, 0.1) 50%, transparent 100%);
+    }
+
+    .particle:nth-child(3) {
+      width: 3px;
+      height: 3px;
+      left: 30%;
+      animation-delay: 4s;
+      animation-duration: 18s;
+    }
+
+    .particle:nth-child(4) {
+      width: 5px;
+      height: 5px;
+      left: 40%;
+      animation-delay: 6s;
+      animation-duration: 22s;
+      background: radial-gradient(circle, rgba(120, 119, 198, 0.4) 0%, rgba(120, 119, 198, 0.1) 50%, transparent 100%);
+    }
+
+    .particle:nth-child(5) {
+      width: 4px;
+      height: 4px;
+      left: 50%;
+      animation-delay: 8s;
+      animation-duration: 19s;
+    }
+
+    .particle:nth-child(6) {
+      width: 7px;
+      height: 7px;
+      left: 60%;
+      animation-delay: 10s;
+      animation-duration: 24s;
+      background: radial-gradient(circle, rgba(255, 119, 198, 0.2) 0%, rgba(255, 119, 198, 0.05) 50%, transparent 100%);
+    }
+
+    .particle:nth-child(7) {
+      width: 3px;
+      height: 3px;
+      left: 70%;
+      animation-delay: 12s;
+      animation-duration: 17s;
+    }
+
+    .particle:nth-child(8) {
+      width: 5px;
+      height: 5px;
+      left: 80%;
+      animation-delay: 14s;
+      animation-duration: 21s;
+      background: radial-gradient(circle, rgba(120, 119, 198, 0.3) 0%, rgba(120, 119, 198, 0.1) 50%, transparent 100%);
+    }
+
+    .particle:nth-child(9) {
+      width: 4px;
+      height: 4px;
+      left: 90%;
+      animation-delay: 16s;
+      animation-duration: 23s;
+    }
+
+    .particle:nth-child(10) {
+      width: 6px;
+      height: 6px;
+      left: 15%;
+      animation-delay: 18s;
+      animation-duration: 26s;
+      background: radial-gradient(circle, rgba(255, 119, 198, 0.25) 0%, rgba(255, 119, 198, 0.08) 50%, transparent 100%);
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100vh) translateX(0px) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.6;
+      }
+      90% {
+        opacity: 0.6;
+      }
+      100% {
+        transform: translateY(-100px) translateX(50px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Subtle pulsing effect for depth */
+    .particle:nth-child(even) {
+      animation-name: floatPulse;
+    }
+
+    @keyframes floatPulse {
+      0% {
+        transform: translateY(100vh) translateX(0px) rotate(0deg) scale(1);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.6;
+        transform: translateY(90vh) translateX(10px) rotate(36deg) scale(1.2);
+      }
+      50% {
+        transform: translateY(50vh) translateX(25px) rotate(180deg) scale(0.8);
+      }
+      90% {
+        opacity: 0.6;
+        transform: translateY(10vh) translateX(40px) rotate(324deg) scale(1.1);
+      }
+      100% {
+        transform: translateY(-100px) translateX(50px) rotate(360deg) scale(1);
+        opacity: 0;
+      }
+    }
+
+    /* ------------------------------
+       Container
+       ------------------------------ */
+    .container{
+      width:100%;
+      max-width:var(--max-width);
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:20px;
+      padding:18px;
+      box-shadow: var(--shadow);
+      display:grid;
+      grid-template-columns: 340px 1fr;
+      gap:18px;
+      min-height:640px;
+      transition: all 0.28s ease;
+      overflow:hidden;
+      backdrop-filter: blur(6px) saturate(120%);
+      /* Initial state for entrance animation */
+      opacity: 0;
+      transform: translateY(30px) scale(0.95);
+    }
+
+    /* Entrance animation when loaded */
+    .container.loaded {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), 
+                  transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    /* Keyframes for entrance animation */
+    @keyframes slideInUp {
+      0% {
+        opacity: 0;
+        transform: translateY(40px) scale(0.95);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes fadeInScale {
+      0% {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* Responsive */
+    @media (max-width:900px){
+      .container{ grid-template-columns: 1fr; min-height: 720px; padding:12px; }
+      .sidebar{ order:2; }
+      .chat-area{ order:1; }
+    }
+
+    /* ------------------------------
+       Sidebar (Info & Controls)
+       ------------------------------ */
+    .sidebar{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius: 12px;
+      padding:18px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.02);
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+      /* Initial state for staggered animation */
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+
+    .sidebar.animate {
+      opacity: 1;
+      transform: translateX(0);
+      transition: opacity 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.2s,
+                  transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.2s;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .logo{
+      width:56px;
+      height:56px;
+      border-radius:12px;
+      background: linear-gradient(135deg,var(--accent1),var(--accent2),var(--accent3));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      box-shadow: 0 6px 18px rgba(124,58,237,0.08);
+      font-weight:800;
+      color:#03222b;
+      font-size:18px;
+    }
+    .brand h1{ margin:0; font-size:16px; letter-spacing:0.2px; }
+    .brand p{ margin:0; font-size:12px; color:var(--muted); }
+
+    .bio{
+      font-size:13px;
+      color:var(--muted);
+      line-height:1.45;
+      padding:12px;
+      border-radius:10px;
+      background:var(--glass);
+    }
+
+    .stats{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+    .stat{
+      flex:1 1 calc(50% - 8px);
+      background:var(--glass-2);
+      padding:10px;
+      border-radius:10px;
+      text-align:center;
+      font-size:13px;
+    }
+    .stat h3{ margin:0; font-size:14px; }
+    .stat p{ margin:0; color:var(--muted); font-size:12px; }
+
+    /* subtle admin trigger (small) */
+    .admin-trigger{
+      margin-top:auto;
+      display:flex;
+      justify-content:center;
+    }
+    .admin-btn{
+      border: none;
+      background: transparent;
+      color:var(--muted);
+      font-size:13px;
+      padding:8px 10px;
+      border-radius:999px;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      cursor:pointer;
+      transition: all 0.18s ease;
+    }
+    .admin-btn:hover{ color: #fff; transform: translateY(-2px); }
+
+    /* ------------------------------
+       Chat Area
+       ------------------------------ */
+    .chat-area{
+      background: linear-gradient(180deg, rgba(5,12,20,0.6), rgba(2,8,16,0.6));
+      border-radius:12px;
+      padding:18px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      height: 75vh;
+      max-height: 800px;
+      position:relative;
+      /* Initial state for staggered animation */
+      opacity: 0;
+      transform: translateX(20px);
+      box-sizing: border-box;
+    }
+
+    .chat-area.animate {
+      opacity: 1;
+      transform: translateX(0);
+      transition: opacity 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.4s,
+                  transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.4s;
+    }
+
+    .chat-header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .chat-header .title{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .avatar-mini{
+      width:44px;height:44px;border-radius:10px;
+      background: linear-gradient(135deg,var(--accent2),var(--accent3));
+      display:flex;align-items:center;justify-content:center;font-weight:700;color:#05121a;
+      font-size:16px;
+    }
+    .chat-header h2{ margin:0; font-size:16px; }
+    .chat-header p{ margin:0; color:var(--muted); font-size:13px; }
+
+    .messages{
+      flex:1 1 auto;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding:10px 10px 0 10px;
+      margin: 0 -10px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      border-radius:8px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.01);
+      scroll-behavior: smooth;
+      max-height: 60vh;
+      position: relative;
+      scroll-padding-bottom: 20px;
+    }
+    
+    /* Scroll indicator */
+    .messages::after {
+      content: '';
+      position: sticky;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 20px;
+      background: linear-gradient(to bottom, 
+        rgba(15, 23, 36, 0) 0%, 
+        rgba(15, 23, 36, 0.8) 100%);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    .messages.can-scroll::after {
+      opacity: 1;
+    }
+    
+    /* Custom scrollbar for messages */
+    .messages::-webkit-scrollbar {
+      width: 6px;
+    }
+    
+    .messages::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 3px;
+    }
+    
+    .messages::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 3px;
+    }
+    
+    .messages::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* message bubbles */
+    .msg{
+      max-width:82%;
+      display:inline-block;
+      padding:12px 14px;
+      border-radius:12px;
+      position:relative;
+      opacity:0;
+      transform: translateY(20px) scale(0.9);
+      line-height:1.45;
+      font-size:14px;
+      box-shadow: 0 6px 24px rgba(2,6,23,0.45);
+      animation: msg-pop-in 500ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* Enhanced pop-up animation with bounce effect */
+    @keyframes msg-pop-in {
+      0% {
+        opacity: 0;
+        transform: translateY(25px) scale(0.85);
+      }
+      60% {
+        opacity: 0.8;
+        transform: translateY(-3px) scale(1.02);
+      }
+      80% {
+        opacity: 0.95;
+        transform: translateY(1px) scale(0.99);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Staggered animation delays for multiple messages */
+    .msg:nth-last-child(1) { animation-delay: 0ms; }
+    .msg:nth-last-child(2) { animation-delay: 100ms; }
+    .msg:nth-last-child(3) { animation-delay: 200ms; }
+    .msg:nth-last-child(4) { animation-delay: 300ms; }
+    .msg:nth-last-child(5) { animation-delay: 400ms; }
+
+    .msg.bot{
+      align-self:flex-start;
+      background: linear-gradient(135deg, rgba(125,211,252,0.08), rgba(110,231,183,0.06));
+      color:#e8fbf6;
+      border: 1px solid rgba(125,211,252,0.08);
+      border-bottom-left-radius:4px;
+    }
+    .msg.user{
+      align-self:flex-end;
+      background: linear-gradient(135deg, rgba(10,12,20,0.7), rgba(15,20,28,0.7));
+      color:#e6eef8;
+      border:1px solid rgba(255,255,255,0.02);
+      border-bottom-right-radius:4px;
+    }
+
+    .meta{
+      font-size:11px;
+      color:var(--muted);
+      margin-top:6px;
+      display:flex;
+      justify-content:space-between;
+      gap:8px;
+    }
+
+    /* typing indicator */
+    .typing{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:8px 12px;
+      border-radius:12px;
+      width:fit-content;
+      background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    }
+    .typing .dot{
+      width:8px;height:8px;border-radius:50%;
+      background:#fff; opacity:0.85; transform:translateY(0);
+      animation: bounce 1s infinite;
+    }
+    .typing .dot:nth-child(2){ animation-delay:0.12s; opacity:0.7; }
+    .typing .dot:nth-child(3){ animation-delay:0.24s; opacity:0.55; }
+    @keyframes bounce {
+      0%{ transform:translateY(0); opacity:0.3; }
+      40%{ transform:translateY(-6px); opacity:1; }
+      80%{ transform:translateY(0); opacity:0.5; }
+      100%{ transform:translateY(0); opacity:0.3; }
+    }
+
+    /* input row */
+    .input-row{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      padding-top:6px;
+    }
+    .input{
+      flex:1;
+      display:flex;
+      gap:10px;
+      align-items:center;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:12px;
+      padding:10px;
+      border:1px solid rgba(255,255,255,0.02);
+    }
+    .input input{
+      background:transparent;border:0;outline:none;color:inherit;font-size:14px;width:100%;
+    }
+    .send-btn{
+      background:linear-gradient(135deg,var(--accent1),var(--accent2));
+      border:none;padding:12px 14px;border-radius:12px;color:#03121a;font-weight:700;
+      cursor:pointer;display:inline-flex;align-items:center;gap:8px;box-shadow: 0 8px 18px rgba(124,58,237,0.08);
+      transition: transform 0.12s ease;
+    }
+    .send-btn:active{ transform: translateY(1px) scale(0.995); }
+
+    /* admin panel overlay */
+    .admin-panel{
+      position:fixed;
+      right:26px;
+      bottom:26px;
+      width:480px;
+      max-width:calc(100% - 40px);
+      max-height:calc(100vh - 80px);
+      background: linear-gradient(180deg, rgba(15,22,34,0.95), rgba(8,12,18,0.95));
+      border-radius:14px;
+      padding:12px;
+      box-shadow: 0 12px 40px rgba(2,6,23,0.7);
+      z-index:60;
+      transform: translateY(8px) scale(0.995);
+      transition: all 180ms ease;
+      display:none;
+      flex-direction:column;
+      gap:8px;
+      border:1px solid rgba(255,255,255,0.03);
+      overflow-y:auto;
+    }
+    .admin-panel.open{ display:flex; transform:none; }
+
+    /* calculator panel */
+    .calculator-panel{
+      position:fixed;
+      left:50%;
+      top:50%;
+      transform:translate(-50%, -50%) scale(0.95);
+      width:420px;
+      background: linear-gradient(180deg, rgba(15,22,34,0.98), rgba(8,12,18,0.98));
+      border-radius:16px;
+      padding:20px;
+      box-shadow: 0 20px 60px rgba(2,6,23,0.8);
+      z-index:70;
+      transition: all 200ms ease;
+      display:none;
+      flex-direction:column;
+      gap:16px;
+      border:1px solid rgba(255,255,255,0.05);
+      backdrop-filter: blur(10px);
+    }
+    .calculator-panel.open{ display:flex; transform:translate(-50%, -50%) scale(1); }
+
+    .calc-header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:10px;
+    }
+    .calc-header h3{
+      margin:0;
+      font-size:18px;
+      color:var(--accent1);
+    }
+    .calc-display{
+      background:rgba(0,0,0,0.4);
+      border:1px solid rgba(255,255,255,0.1);
+      border-radius:8px;
+      padding:15px;
+      font-family:"Courier New", monospace;
+      font-size:18px;
+      text-align:right;
+      color:#fff;
+      min-height:50px;
+      word-break:break-all;
+      overflow-wrap:break-word;
+      max-height:120px;
+      overflow-y:auto;
+    }
+    .calc-buttons{
+      display:grid;
+      grid-template-columns:repeat(5, 1fr);
+      gap:8px;
+    }
+    .calc-btn{
+      padding:12px 8px;
+      border:none;
+      border-radius:8px;
+      background:linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+      color:#fff;
+      font-size:14px;
+      font-weight:600;
+      cursor:pointer;
+      transition:all 0.15s ease;
+      border:1px solid rgba(255,255,255,0.1);
+    }
+    .calc-btn:hover{
+      background:linear-gradient(135deg, rgba(255,255,255,0.15), rgba(255,255,255,0.08));
+      transform:translateY(-1px);
+    }
+    .calc-btn:active{
+      transform:translateY(0);
+    }
+    .calc-btn.operator{
+      background:linear-gradient(135deg, var(--accent2), rgba(125,211,252,0.8));
+      color:#000;
+    }
+    .calc-btn.function{
+      background:linear-gradient(135deg, var(--accent1), rgba(110,231,183,0.8));
+      color:#000;
+      font-size:12px;
+    }
+    .calc-btn.equals{
+      background:linear-gradient(135deg, var(--accent3), rgba(244,114,182,0.8));
+      color:#000;
+    }
+    .calc-btn.clear{
+      background:linear-gradient(135deg, #ef4444, #dc2626);
+      color:#fff;
+    }
+    .calc-options{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      font-size:13px;
+    }
+    .calc-checkbox{
+      display:flex;
+      align-items:center;
+      gap:6px;
+      cursor:pointer;
+    }
+    .calc-checkbox input{
+      margin:0;
+    }
+
+    .admin-header{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .admin-header h3{ margin:0; font-size:15px; }
+    .close-admin{ background:transparent;border:0;color:var(--muted);cursor:pointer; }
+
+    .field{ display:flex; flex-direction:column; gap:6px; font-size:13px; }
+    .field input, .field textarea, .field select{
+      padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit;outline:none;
+      font-size:13px;
+    }
+    .field-group{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .field-full{ grid-column: 1 / -1; }
+    .severity-grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap:8px; }
+    .severity-btn{ padding:8px; border-radius:6px; border:1px solid rgba(255,255,255,0.1); background:transparent; color:var(--muted); cursor:pointer; transition:all 0.2s; }
+    .severity-btn.active{ background:var(--accent1); color:#000; border-color:var(--accent1); }
+    .tag-input{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; min-height:40px; padding:8px; border-radius:8px; border:1px solid rgba(255,255,255,0.03); }
+    .tag{ background:var(--accent2); color:#000; padding:4px 8px; border-radius:12px; font-size:12px; display:flex; align-items:center; gap:4px; }
+    .tag .remove{ cursor:pointer; font-weight:bold; }
+    .section-header{ font-weight:600; color:var(--accent1); margin:12px 0 8px 0; font-size:14px; }
+    .row{ display:flex; gap:8px; }
+    .admin-actions{ display:flex; gap:8px; justify-content:flex-end; margin-top:6px; }
+    .btn{
+      padding:8px 12px;border-radius:10px;border:0;cursor:pointer;font-weight:600;font-size:13px;
+    }
+    .btn.secondary{ background:transparent;color:var(--muted); border:1px solid rgba(255,255,255,0.03); }
+    .btn.primary{ background: linear-gradient(90deg,var(--accent2),var(--accent3)); color:#04121a; }
+
+    /* view data area inside admin */
+    .data-list{ max-height:260px; overflow:auto; padding:8px; border-radius:8px; background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent); border:1px solid rgba(255,255,255,0.02); }
+    .data-item{ padding:8px; border-radius:8px; margin-bottom:8px; background: rgba(255,255,255,0.01); font-size:13px; }
+    .keyword{ font-weight:700; color:var(--accent1); }
+
+    /* small helper */
+    .hint{ font-size:12px; color:var(--muted); }
+
+    /* disclaimer at bottom */
+    .disclaimer{ 
+      position: fixed; 
+      bottom: 10px; 
+      left: 50%; 
+      transform: translateX(-50%); 
+      background: linear-gradient(135deg, #fbbf24, #f59e0b); 
+      color: #000; 
+      padding: 8px 16px; 
+      border-radius: 20px; 
+      font-size: 12px; 
+      font-weight: 600; 
+      box-shadow: 0 4px 12px rgba(251, 191, 36, 0.3); 
+      z-index: 100; 
+    }
+
+    /* AI Cursor Following Effect */
+    .cursor-glow {
+      position: fixed;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      mix-blend-mode: screen;
+      transition: transform 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      background: radial-gradient(circle, rgba(120, 219, 255, 0.8) 0%, rgba(120, 219, 255, 0.4) 30%, rgba(120, 219, 255, 0.1) 60%, transparent 100%);
+      box-shadow: 
+        0 0 20px rgba(120, 219, 255, 0.6),
+        0 0 40px rgba(120, 219, 255, 0.3),
+        0 0 60px rgba(120, 219, 255, 0.1);
+      animation: cursorPulse 2s ease-in-out infinite;
+    }
+
+    .cursor-trail {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      background: radial-gradient(circle, rgba(255, 119, 198, 0.6) 0%, rgba(255, 119, 198, 0.2) 50%, transparent 100%);
+      transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      opacity: 0.7;
+    }
+
+    .cursor-trail-2 {
+      position: fixed;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9997;
+      background: radial-gradient(circle, rgba(120, 119, 198, 0.4) 0%, rgba(120, 119, 198, 0.1) 50%, transparent 100%);
+      transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      opacity: 0.5;
+    }
+
+    @keyframes cursorPulse {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.8;
+      }
+      50% {
+        transform: scale(1.2);
+        opacity: 1;
+      }
+    }
+
+    /* Hide cursor glow on touch devices */
+    @media (hover: none) and (pointer: coarse) {
+      .cursor-glow,
+      .cursor-trail,
+      .cursor-trail-2 {
+        display: none;
+      }
+    }
+
+    /* Typewriter Animation Styles */
+    .typewriter-cursor {
+      display: inline-block;
+      background-color: var(--accent1);
+      width: 2px;
+      height: 1.2em;
+      margin-left: 2px;
+      animation: typewriter-blink 1s infinite;
+      vertical-align: text-bottom;
+    }
+
+    @keyframes typewriter-blink {
+      0%, 50% {
+        opacity: 1;
+      }
+      51%, 100% {
+        opacity: 0;
+      }
+    }
+
+    .typewriter-text {
+      display: inline;
+    }
+
+    /* Enhanced bot message styling for typewriter effect */
+    .msg.bot.typing-active {
+      background: linear-gradient(135deg, rgba(125,211,252,0.12), rgba(110,231,183,0.08));
+      border: 1px solid rgba(125,211,252,0.12);
+      box-shadow: 0 8px 32px rgba(110,231,183,0.15), inset 0 1px 0 rgba(255,255,255,0.05);
+    }
+
+    /* Enhance cursor glow when hovering over interactive elements */
+    .container:hover .cursor-glow {
+      background: radial-gradient(circle, rgba(110, 231, 183, 0.9) 0%, rgba(110, 231, 183, 0.5) 30%, rgba(110, 231, 183, 0.2) 60%, transparent 100%);
+      box-shadow: 
+        0 0 25px rgba(110, 231, 183, 0.7),
+        0 0 50px rgba(110, 231, 183, 0.4),
+        0 0 75px rgba(110, 231, 183, 0.2);
+      animation-duration: 1.5s;
+    }
+
+    button:hover ~ .cursor-glow,
+    input:hover ~ .cursor-glow,
+    .admin-btn:hover ~ .cursor-glow {
+      background: radial-gradient(circle, rgba(244, 114, 182, 0.9) 0%, rgba(244, 114, 182, 0.5) 30%, rgba(244, 114, 182, 0.2) 60%, transparent 100%);
+      box-shadow: 
+        0 0 30px rgba(244, 114, 182, 0.8),
+        0 0 60px rgba(244, 114, 182, 0.4),
+        0 0 90px rgba(244, 114, 182, 0.2);
+      transform: scale(1.3);
+    }
+
+  </style>
+</head>
+<body>
+  <!-- Floating particles background -->
+  <!-- AI Cursor Following Effect -->
+  <div class="cursor-glow"></div>
+  <div class="cursor-trail"></div>
+  <div class="cursor-trail-2"></div>
+
+  <!-- Floating particles background -->
+  <div class="particles">
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+  </div>
+
+  <div class="container" role="application" aria-label="Avatar medical chatbot">
+    <!-- Sidebar -->
+    <aside class="sidebar" aria-hidden="false">
+      <div class="brand">
+        <div class="logo">AV</div>
+        <div>
+          <h1>AVATAR-CHAT-AI</h1>
+          <p>Symbolic AI • Medical education</p>
+        </div>
+      </div>
+
+      <div class="bio">
+        Avatar is a friendly symbolic medical assistant. Ask about symptoms or diseases, and Avatar will respond with educational guidance. The bot matches keywords from its internal knowledge base to deliver clear, safe, and non-diagnostic advice (educational only).
+      </div>
+
+      <div class="stats" aria-hidden="true">
+        <div class="stat">
+          <h3>Symbolic</h3>
+          <p>Rule-based matching</p>
+        </div>
+        <div class="stat">
+          <h3>Local Data</h3>
+          <p>In-memory only (runtime)</p>
+        </div>
+      </div>
+
+      <div class="hint">Tip: Try questions like "I have fever and cough" or "symptoms of influenza"</div>
+
+      <div class="admin-trigger">
+        <!-- subtle admin button -->
+        <button class="admin-btn" id="adminToggle" title="Admin">
+          <i class="fa-solid fa-gear"></i>
+          <span style="opacity:0.9">Manage</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Chat area -->
+    <main class="chat-area" role="main">
+      <div class="chat-header">
+        <div class="title">
+          <div class="avatar-mini">A</div>
+          <div>
+            <h2>AVATAR-CHAT-AI — Medical Tutor</h2>
+            <p>Friendly, educational, non-diagnostic</p>
+          </div>
+        </div>
+        <div class="controls">
+          <button class="admin-btn" id="calculatorBtn" title="Open Calculator">
+            <i class="fa-solid fa-calculator"></i>
+          </button>
+          <button class="admin-btn" id="quickAdmin" title="Open admin panel">
+            <i class="fa-solid fa-user-shield"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="messages" class="messages" aria-live="polite"></div>
+
+      <div class="input-row" aria-hidden="false">
+        <div class="input" role="search">
+          <input id="userInput" type="text" placeholder="Ask Avatar about symptoms, diseases, or treatments..." aria-label="Message input" />
+          <button id="clearBtn" class="admin-btn" title="Clear chat" style="font-size:13px"><i class="fa-solid fa-trash"></i></button>
+        </div>
+        <button id="sendBtn" class="send-btn" aria-label="Send message"><i class="fa-solid fa-paper-plane"></i> Send</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Calculator panel (hidden by default) -->
+  <div id="calculatorPanel" class="calculator-panel" aria-hidden="true" role="dialog" aria-label="Scientific Calculator">
+    <div class="calc-header">
+      <h3><i class="fa-solid fa-calculator"></i> Scientific Calculator</h3>
+      <button class="close-admin" id="closeCalculator" title="Close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    
+    <div class="calc-display" id="calcDisplay">0</div>
+    
+    <div class="calc-options">
+      <div class="calc-checkbox">
+        <input type="checkbox" id="fullPrecision" checked>
+        <label for="fullPrecision">Full precision (no exponential)</label>
+      </div>
+    </div>
+    
+    <div class="calc-buttons">
+      <!-- Row 1: Functions -->
+      <button class="calc-btn function" data-func="sin">sin</button>
+      <button class="calc-btn function" data-func="cos">cos</button>
+      <button class="calc-btn function" data-func="tan">tan</button>
+      <button class="calc-btn function" data-func="log">log</button>
+      <button class="calc-btn function" data-func="ln">ln</button>
+      
+      <!-- Row 2: More Functions -->
+      <button class="calc-btn function" data-func="asin">asin</button>
+      <button class="calc-btn function" data-func="acos">acos</button>
+      <button class="calc-btn function" data-func="atan">atan</button>
+      <button class="calc-btn function" data-func="sqrt">√</button>
+      <button class="calc-btn function" data-func="cbrt">∛</button>
+      
+      <!-- Row 3: Powers and Constants -->
+      <button class="calc-btn function" data-func="pow">x^y</button>
+      <button class="calc-btn function" data-func="exp">e^x</button>
+      <button class="calc-btn function" data-func="pi">π</button>
+      <button class="calc-btn function" data-func="e">e</button>
+      <button class="calc-btn function" data-func="factorial">x!</button>
+      
+      <!-- Row 4: Memory and Clear -->
+      <button class="calc-btn clear" data-action="clear">C</button>
+      <button class="calc-btn clear" data-action="clearEntry">CE</button>
+      <button class="calc-btn operator" data-action="backspace">⌫</button>
+      <button class="calc-btn operator" data-op="/">÷</button>
+      <button class="calc-btn function" data-func="percent">%</button>
+      
+      <!-- Row 5: Numbers and Operations -->
+      <button class="calc-btn" data-num="7">7</button>
+      <button class="calc-btn" data-num="8">8</button>
+      <button class="calc-btn" data-num="9">9</button>
+      <button class="calc-btn operator" data-op="*">×</button>
+      <button class="calc-btn function" data-func="reciprocal">1/x</button>
+      
+      <!-- Row 6 -->
+      <button class="calc-btn" data-num="4">4</button>
+      <button class="calc-btn" data-num="5">5</button>
+      <button class="calc-btn" data-num="6">6</button>
+      <button class="calc-btn operator" data-op="-">−</button>
+      <button class="calc-btn function" data-func="abs">|x|</button>
+      
+      <!-- Row 7 -->
+      <button class="calc-btn" data-num="1">1</button>
+      <button class="calc-btn" data-num="2">2</button>
+      <button class="calc-btn" data-num="3">3</button>
+      <button class="calc-btn operator" data-op="+">+</button>
+      <button class="calc-btn function" data-func="negate">±</button>
+      
+      <!-- Row 8 -->
+      <button class="calc-btn" data-num="0" style="grid-column: span 2;">0</button>
+      <button class="calc-btn" data-action="decimal">.</button>
+      <button class="calc-btn equals" data-action="equals">=</button>
+      <button class="calc-btn function" data-func="mod">mod</button>
+    </div>
+  </div>
+
+  <!-- Admin panel (hidden by default) -->
+  <div id="adminPanel" class="admin-panel" aria-hidden="true" role="dialog" aria-label="Admin panel">
+    <div class="admin-header">
+      <h3>Admin • Avatar</h3>
+      <div>
+        <button class="close-admin" id="closeAdmin" title="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+    </div>
+
+    <!-- Password gate -->
+    <div id="passwordGate" class="field">
+      <label class="hint">Enter admin password</label>
+      <input id="adminPassword" type="password" placeholder="••••••••" />
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button id="unlockBtn" class="btn primary">Unlock</button>
+      </div>
+      <div id="passwordMsg" class="hint" aria-live="polite" style="margin-top:6px"></div>
+    </div>
+
+    <!-- Admin content - initially hidden until password correct -->
+    <div id="adminContent" style="display:none; flex-direction:column; gap:8px;">
+      
+      <!-- Basic Information -->
+      <div class="section-header">🏥 Basic Information</div>
+      <div class="field-group">
+        <div class="field">
+          <label>Disease/Condition Name</label>
+          <input id="diseaseName" placeholder="e.g., Influenza" />
+        </div>
+        <div class="field">
+          <label>Medical Category</label>
+          <select id="categorySelect">
+            <option value="">Select category...</option>
+            <option value="infectious">Infectious Disease</option>
+            <option value="chronic">Chronic Condition</option>
+            <option value="acute">Acute Condition</option>
+            <option value="genetic">Genetic Disorder</option>
+            <option value="autoimmune">Autoimmune</option>
+            <option value="mental">Mental Health</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+      </div>
+      
+      <div class="field-group">
+        <div class="field">
+          <label>ICD-10 Code (optional)</label>
+          <input id="icdCode" placeholder="e.g., J11.1" />
+        </div>
+        <div class="field">
+          <label>Severity Level</label>
+          <div class="severity-grid">
+            <button type="button" class="severity-btn" data-severity="mild">Mild</button>
+            <button type="button" class="severity-btn" data-severity="moderate">Moderate</button>
+            <button type="button" class="severity-btn" data-severity="severe">Severe</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Symptoms & Signs -->
+      <div class="section-header">🩺 Symptoms & Clinical Signs</div>
+      <div class="field">
+        <label>Primary Symptoms (comma separated)</label>
+        <input id="symptomsInput" placeholder="e.g., fever, cough, sore throat" />
+      </div>
+      
+      <div class="field-group">
+        <div class="field">
+          <label>Early Warning Signs</label>
+          <input id="earlySignsInput" placeholder="e.g., fatigue, mild headache" />
+        </div>
+        <div class="field">
+          <label>Red Flag Symptoms</label>
+          <input id="redFlagsInput" placeholder="e.g., difficulty breathing, chest pain" />
+        </div>
+      </div>
+
+      <!-- Causes & Risk Factors -->
+      <div class="section-header">🔬 Causes & Risk Factors</div>
+      <div class="field-group">
+        <div class="field">
+          <label>Primary Causes</label>
+          <textarea id="causesText" rows="2" placeholder="Main causes or triggers of this condition..."></textarea>
+        </div>
+        <div class="field">
+          <label>Risk Factors</label>
+          <textarea id="riskFactorsText" rows="2" placeholder="Age groups, lifestyle factors, genetics..."></textarea>
+        </div>
+      </div>
+
+      <!-- Treatment & Management -->
+      <div class="section-header">💊 Treatment & Management</div>
+      <div class="field">
+        <label>Treatment Options</label>
+        <textarea id="treatmentText" rows="3" placeholder="Available treatments, medications, therapies..."></textarea>
+      </div>
+      
+      <div class="field-group">
+        <div class="field">
+          <label>Home Care & Self-Management</label>
+          <textarea id="homeCareText" rows="2" placeholder="Rest, hydration, over-the-counter options..."></textarea>
+        </div>
+        <div class="field">
+          <label>When to Seek Medical Care</label>
+          <textarea id="seekCareText" rows="2" placeholder="Emergency signs, when to call doctor..."></textarea>
+        </div>
+      </div>
+
+      <!-- Prevention & Prognosis -->
+      <div class="section-header">🛡️ Prevention & Outlook</div>
+      <div class="field-group">
+        <div class="field">
+          <label>Prevention Methods</label>
+          <textarea id="preventionText" rows="2" placeholder="Vaccines, lifestyle changes, hygiene..."></textarea>
+        </div>
+        <div class="field">
+          <label>Typical Duration & Prognosis</label>
+          <textarea id="prognosisText" rows="2" placeholder="Recovery time, long-term outlook..."></textarea>
+        </div>
+      </div>
+
+      <!-- Additional Information -->
+      <div class="section-header">📚 Additional Information</div>
+      <div class="field">
+        <label>Complications (if untreated)</label>
+        <textarea id="complicationsText" rows="2" placeholder="Potential complications or progression..."></textarea>
+      </div>
+      
+      <div class="field-group">
+        <div class="field">
+          <label>Differential Diagnosis</label>
+          <input id="differentialInput" placeholder="Similar conditions to rule out" />
+        </div>
+        <div class="field">
+          <label>Age Groups Affected</label>
+          <input id="ageGroupsInput" placeholder="e.g., children, adults, elderly" />
+        </div>
+      </div>
+
+      <!-- Educational Response -->
+      <div class="section-header">🤖 Bot Response Configuration</div>
+      <div class="field field-full">
+        <label>Educational Response Template</label>
+        <textarea id="responseText" rows="4" placeholder="A comprehensive, friendly educational response that Avatar will use. This will be the primary response users see."></textarea>
+      </div>
+      
+      <div class="field-group">
+        <div class="field">
+          <label>Alternative Keywords</label>
+          <input id="keywordsInput" placeholder="Common names, slang terms, misspellings" />
+        </div>
+        <div class="field">
+          <label>Related Conditions</label>
+          <input id="relatedInput" placeholder="Similar or related conditions" />
+        </div>
+      </div>
+
+      <div class="row" style="align-items:center; margin-top:12px;">
+        <div style="flex:1">
+          <button id="addDataBtn" class="btn primary">Add Comprehensive Data</button>
+          <button id="viewDataBtn" class="btn secondary">View Knowledge Base</button>
+          <button id="viewAllDataBtn" class="btn secondary">View All Data</button>
+          <button id="clearFormBtn" class="btn secondary">Clear Form</button>
+        </div>
+      </div>
+
+      <div id="dataViewer" style="display:none;">
+        <div class="data-list" id="dataList" aria-live="polite"></div>
+      </div>
+      
+      <!-- Enhanced Data Viewer for All Data -->
+      <div id="allDataViewer" style="display:none;">
+        <div class="section-header">📊 Complete Knowledge Base Overview</div>
+        <div style="margin-bottom:12px; display:flex; gap:8px; align-items:center;">
+          <label style="font-size:13px;">Filter by source:</label>
+          <select id="dataSourceFilter" style="padding:6px; border-radius:6px; border:1px solid rgba(255,255,255,0.1); background:transparent; color:inherit; font-size:12px;">
+            <option value="all">All Sources</option>
+            <option value="manual">Manual Entries</option>
+            <option value="gemini-learned">API Learned</option>
+          </select>
+          <span id="dataCount" style="font-size:12px; color:var(--muted); margin-left:auto;"></span>
+        </div>
+        <div class="data-list" id="allDataList" aria-live="polite" style="max-height:400px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Disclaimer at bottom -->
+  <div class="disclaimer">AVATAR can make mistakes.</div>
+
+  <script>
+    /**************************************************************
+     * Avatar — Symbolic AI Medical Chatbot (Single-file)
+     *
+     * All functionality (UI, logic, and data) lives in this file.
+     * No external JS libraries. No localStorage. Data is runtime-only.
+     *
+     * Author: Avatar system (generated)
+     **************************************************************/
+
+    // ---------------------------
+    // Gemini API Configuration
+    // ---------------------------
+    const GEMINI_API_KEY = 'AIzaSyAlo4L4r3pxF2cAo7FJNRAnHClfPQCggic';
+    const GEMINI_API_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent';
+
+    // ---------------------------
+    // In-memory knowledge base
+    // ---------------------------
+    // Pre-populated with sample entries. Each entry now contains comprehensive medical data:
+    // { id, disease, category, icdCode, severity, symptoms: [], earlyWarning: [], redFlags: [], 
+    //   causes, riskFactors, treatment, homeCare, seekCare, prevention, prognosis, complications,
+    //   differential, ageGroups, keywords: [], related: [], response: "" }
+    const knowledgeBase = [
+      {
+        id: 1,
+        disease: "Influenza (Flu)",
+        category: "infectious",
+        icdCode: "J11.1",
+        severity: "moderate",
+        symptoms: ["fever", "cough", "sore throat", "body ache", "fatigue", "chills"],
+        earlyWarning: ["mild fatigue", "slight headache", "runny nose"],
+        redFlags: ["difficulty breathing", "persistent high fever", "severe dehydration", "chest pain"],
+        causes: "Viral infection caused by influenza A, B, or C viruses. Spreads through respiratory droplets.",
+        riskFactors: "Age (very young or elderly), pregnancy, chronic conditions (asthma, diabetes), weakened immune system",
+        treatment: "Antiviral medications (oseltamivir, zanamivir) if started within 48 hours. Supportive care with rest and fluids.",
+        homeCare: "Rest, increased fluid intake, fever reducers (acetaminophen, ibuprofen), throat lozenges, humidifier",
+        seekCare: "Difficulty breathing, persistent fever >3 days, severe dehydration, worsening after initial improvement",
+        prevention: "Annual flu vaccination, frequent handwashing, avoid close contact with sick individuals, cover coughs/sneezes",
+        prognosis: "Most recover within 7-10 days. Complications more likely in high-risk groups.",
+        complications: "Pneumonia, bronchitis, sinus infections, ear infections, myocarditis (rare)",
+        differential: "Common cold, COVID-19, strep throat, pneumonia",
+        ageGroups: "All ages, more severe in children <2 years and adults >65 years",
+        keywords: ["influenza", "flu", "fever", "cough", "chills", "body ache", "sore throat"],
+        related: ["common cold", "pneumonia", "bronchitis"],
+        response:
+          "Avatar: Influenza (the flu) commonly causes sudden fever, cough, sore throat, muscle aches, and fatigue. Most people recover with rest, hydration, and symptomatic care. Seek medical attention if you experience difficulty breathing, persistent high fever, severe weakness, or signs of dehydration."
+      },
+      {
+        id: 2,
+        disease: "Common Cold",
+        category: "infectious",
+        icdCode: "J00",
+        severity: "mild",
+        symptoms: ["runny nose", "sneezing", "sore throat", "mild cough"],
+        earlyWarning: ["scratchy throat", "slight congestion"],
+        redFlags: ["high fever", "severe headache", "difficulty swallowing"],
+        causes: "Viral infection, commonly rhinoviruses. Spreads through airborne droplets and contact.",
+        riskFactors: "Close contact with infected individuals, stress, lack of sleep, weakened immunity",
+        treatment: "No specific antiviral treatment. Supportive care and symptom management.",
+        homeCare: "Rest, fluids, saline nasal rinses, throat lozenges, humidifier, over-the-counter decongestants",
+        seekCare: "Symptoms persist >10 days, high fever, severe headache, difficulty breathing",
+        prevention: "Frequent handwashing, avoid touching face, maintain distance from sick individuals",
+        prognosis: "Usually resolves within 7-10 days without complications",
+        complications: "Secondary bacterial infections (sinusitis, ear infection), bronchitis",
+        differential: "Influenza, allergic rhinitis, strep throat",
+        ageGroups: "All ages, more frequent in children",
+        keywords: ["cold", "common cold", "sneezing", "runny nose", "stuffy nose"],
+        related: ["influenza", "sinusitis", "allergic rhinitis"],
+        response:
+          "Avatar: The common cold typically produces sneezing, runny or stuffy nose, sore throat, and a mild cough. It's usually viral and self-limited—rest, fluids, and over-the-counter remedies help. If symptoms worsen or persist beyond 10 days, consult a healthcare provider."
+      },
+      {
+        id: 3,
+        disease: "Gastroenteritis",
+        category: "infectious",
+        icdCode: "K59.1",
+        severity: "moderate",
+        symptoms: ["nausea", "vomiting", "diarrhea", "abdominal pain", "cramps", "fever"],
+        earlyWarning: ["mild nausea", "loss of appetite", "slight abdominal discomfort"],
+        redFlags: ["severe dehydration", "bloody stools", "high fever", "severe abdominal pain"],
+        causes: "Viral (norovirus, rotavirus), bacterial (Salmonella, E. coli), or parasitic infections. Food poisoning.",
+        riskFactors: "Contaminated food/water, poor hygiene, travel, immunocompromised state",
+        treatment: "Fluid replacement, electrolyte balance, antibiotics only if bacterial and severe",
+        homeCare: "Clear fluids, oral rehydration solutions, BRAT diet, probiotics, rest",
+        seekCare: "Signs of severe dehydration, blood in stool, high fever, severe pain",
+        prevention: "Proper food handling, handwashing, safe water, avoid contaminated sources",
+        prognosis: "Most cases resolve within 3-7 days with proper hydration",
+        complications: "Dehydration, electrolyte imbalance, kidney problems",
+        differential: "Food poisoning, inflammatory bowel disease, appendicitis",
+        ageGroups: "All ages, more dangerous in young children and elderly",
+        keywords: ["stomach bug", "gastroenteritis", "vomiting", "diarrhea", "nausea", "abdominal pain"],
+        related: ["food poisoning", "dehydration", "stomach flu"],
+        response:
+          "Avatar: Gastroenteritis causes nausea, vomiting, diarrhea, and stomach cramps. The mainstay is hydration (oral rehydration solutions for children/elderly), rest, and gradual refeeding. If you cannot keep fluids down, have bloody stools, or show signs of severe dehydration, please get medical help promptly."
+      }
+    ];
+
+    // ---------------------------
+    // DOM elements
+    // ---------------------------
+    const messagesEl = document.getElementById("messages");
+    const userInput = document.getElementById("userInput");
+    const sendBtn = document.getElementById("sendBtn");
+    const clearBtn = document.getElementById("clearBtn");
+
+    const adminToggle = document.getElementById("adminToggle");
+    const quickAdmin = document.getElementById("quickAdmin");
+    const adminPanel = document.getElementById("adminPanel");
+    const closeAdmin = document.getElementById("closeAdmin");
+    
+    const calculatorBtn = document.getElementById("calculatorBtn");
+    const calculatorPanel = document.getElementById("calculatorPanel");
+    const closeCalculator = document.getElementById("closeCalculator");
+    const calcDisplay = document.getElementById("calcDisplay");
+    const fullPrecision = document.getElementById("fullPrecision");
+
+    const passwordGate = document.getElementById("passwordGate");
+    const adminPassword = document.getElementById("adminPassword");
+    const unlockBtn = document.getElementById("unlockBtn");
+    const passwordMsg = document.getElementById("passwordMsg");
+
+    const adminContent = document.getElementById("adminContent");
+    const diseaseName = document.getElementById("diseaseName");
+    const categorySelect = document.getElementById("categorySelect");
+    const icdCode = document.getElementById("icdCode");
+    const symptomsInput = document.getElementById("symptomsInput");
+    const earlySignsInput = document.getElementById("earlySignsInput");
+    const redFlagsInput = document.getElementById("redFlagsInput");
+    const causesText = document.getElementById("causesText");
+    const riskFactorsText = document.getElementById("riskFactorsText");
+    const treatmentText = document.getElementById("treatmentText");
+    const homeCareText = document.getElementById("homeCareText");
+    const seekCareText = document.getElementById("seekCareText");
+    const preventionText = document.getElementById("preventionText");
+    const prognosisText = document.getElementById("prognosisText");
+    const complicationsText = document.getElementById("complicationsText");
+    const differentialInput = document.getElementById("differentialInput");
+    const ageGroupsInput = document.getElementById("ageGroupsInput");
+    const responseText = document.getElementById("responseText");
+    const keywordsInput = document.getElementById("keywordsInput");
+    const relatedInput = document.getElementById("relatedInput");
+    const addDataBtn = document.getElementById("addDataBtn");
+    const viewDataBtn = document.getElementById("viewDataBtn");
+    const clearFormBtn = document.getElementById("clearFormBtn");
+    const dataViewer = document.getElementById("dataViewer");
+    const dataList = document.getElementById("dataList");
+
+    // ---------------------------
+    // Utility helpers
+    // ---------------------------
+
+    // Append a message bubble into the chat
+    // role: 'bot' or 'user'; text: message string
+    function appendMessage(role, text) {
+      const el = document.createElement("div");
+      el.className = `msg ${role}`;
+      
+      if (role === 'bot') {
+        // For bot messages, create empty container and start typewriter effect
+        el.innerHTML = `<div class="typewriter-container"><span class="typewriter-text"></span><span class="typewriter-cursor"></span></div>`;
+        
+        // Force reflow to ensure animation triggers
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(25px) scale(0.85)';
+        
+        messagesEl.appendChild(el);
+        
+        // Trigger bubble animation
+        requestAnimationFrame(() => {
+          el.style.opacity = '';
+          el.style.transform = '';
+          el.style.animation = 'msg-pop-in 500ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards';
+        });
+        
+        // Start typewriter effect after bubble animation
+        setTimeout(() => {
+          startTypewriterEffect(el, text);
+        }, 600);
+      } else {
+        // For user messages, use normal display
+        el.innerHTML = `<div>${escapeHtml(text)}</div>`;
+        
+        // Force reflow to ensure animation triggers
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(25px) scale(0.85)';
+        
+        messagesEl.appendChild(el);
+        
+        // Trigger animation after element is in DOM
+        requestAnimationFrame(() => {
+          el.style.opacity = '';
+          el.style.transform = '';
+          el.style.animation = 'msg-pop-in 500ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards';
+        });
+      }
+      
+      // Scroll to bottom smoothly with slight delay for animation
+    const scrollToBottom = () => {
+      messagesEl.scrollTo({
+        top: messagesEl.scrollHeight,
+        behavior: 'smooth'
+      });
+    };
+    
+    // Initial scroll with delay for animation
+    setTimeout(scrollToBottom, 100);
+    
+    // Debounce scroll event for better performance
+    let scrollTimeout;
+    const checkScroll = () => {
+      clearTimeout(scrollTimeout);
+      scrollTimeout = setTimeout(() => {
+        const isAtBottom = messagesEl.scrollTop + messagesEl.clientHeight >= messagesEl.scrollHeight - 10;
+        messagesEl.classList.toggle('can-scroll', !isAtBottom);
+      }, 100);
+    };
+    
+    // Add scroll event listener
+    const scrollHandler = () => {
+      checkScroll();
+    };
+    
+    messagesEl.addEventListener('scroll', scrollHandler, { passive: true });
+    window.addEventListener('resize', checkScroll);
+    
+    // Initial check
+    checkScroll();
+    
+    // Cleanup function to remove event listeners
+    const cleanup = () => {
+      messagesEl.removeEventListener('scroll', scrollHandler);
+      window.removeEventListener('resize', checkScroll);
+      clearTimeout(scrollTimeout);
+    };
+    
+    // Cleanup when component unmounts (you might want to call this in a proper cleanup function)
+    // For now, we'll just store it on the element
+    messagesEl._cleanupScroll = cleanup;
+    }
+
+    // Typewriter effect function with configurable speed
+    function startTypewriterEffect(messageElement, fullText) {
+      const textContainer = messageElement.querySelector('.typewriter-text');
+      const cursor = messageElement.querySelector('.typewriter-cursor');
+      
+      if (!textContainer || !cursor) return;
+      
+      // Add typing-active class for enhanced styling
+      messageElement.classList.add('typing-active');
+      
+      // Clean the text and prepare for typing
+      const cleanText = escapeHtml(fullText);
+      let currentIndex = 0;
+      
+      // Typing speed configuration - optimized for faster typing
+      const speedMultiplier = 0.4; // Adjust this value (0.1 = very fast, 1.0 = original speed)
+      const baseSpeed = 25 * speedMultiplier; // Base milliseconds per character
+      const punctuationDelay = 100 * speedMultiplier; // Reduced delay for punctuation
+      const spaceDelay = 20 * speedMultiplier; // Reduced delay for spaces
+      const minDelay = 5 * speedMultiplier; // Minimum delay between characters
+      
+      function typeNextCharacter() {
+        if (currentIndex < cleanText.length) {
+          const currentChar = cleanText[currentIndex];
+          textContainer.innerHTML += currentChar;
+          currentIndex++;
+          
+          // Calculate delay based on character type
+          let delay = baseSpeed;
+          if (currentChar === '.' || currentChar === '!' || currentChar === '?' || currentChar === ':') {
+            delay += punctuationDelay;
+          } else if (currentChar === ',' || currentChar === ';') {
+            delay += punctuationDelay * 0.7; // Slightly faster than full punctuation
+          } else if (currentChar === ' ') {
+            delay += spaceDelay;
+          } else if (currentChar === '\n') {
+            delay += spaceDelay * 2; // Slightly longer delay for new lines
+          }
+          
+          // Add minimal randomness for more natural feel
+          delay += Math.random() * 5;
+          
+          // Ensure we don't go below minimum delay
+          delay = Math.max(delay, minDelay);
+          
+          // Scroll to keep the typing in view
+          messagesEl.scrollTop = messagesEl.scrollHeight;
+          
+          setTimeout(typeNextCharacter, delay);
+        } else {
+          // Typing complete - remove cursor and styling
+          setTimeout(() => {
+            cursor.style.opacity = '0';
+            messageElement.classList.remove('typing-active');
+            
+            // Remove cursor element after fade out
+            setTimeout(() => {
+              if (cursor.parentNode) {
+                cursor.remove();
+              }
+            }, 150);
+          }, 200); // Shorter pause before removing cursor
+        }
+      }
+      
+      // Start typing with minimal delay
+      setTimeout(typeNextCharacter, 50);
+    }
+
+    // Escaping to avoid accidental HTML injection in UI
+    function escapeHtml(unsafe) {
+      return unsafe
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // Show a dynamic typing indicator (returns function to stop it)
+    function showTypingIndicator(duration = 900) {
+      const wrap = document.createElement("div");
+      wrap.className = "typing msg bot";
+      wrap.innerHTML = `<div class="dot"></div><div class="dot"></div><div class="dot"></div><div style="margin-left:8px;color:var(--muted);font-size:13px">Avatar is typing...</div>`;
+      messagesEl.appendChild(wrap);
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+
+      // return a function that removes the indicator
+      return () => {
+        wrap.remove();
+      };
+    }
+
+    // Normalize text: lowercased, trimmed.
+    function normalize(text) {
+      return text.toLowerCase().trim();
+    }
+
+    // Tokenize text into words (very simple)
+    function wordsFrom(text) {
+      return normalize(text).split(/[^a-z0-9]+/).filter(Boolean);
+    }
+
+    // ---------------------------
+    // Enhanced Symbolic matching logic
+    // ---------------------------
+    // Enhanced matcher that utilizes comprehensive data fields:
+    // 1) Extracts keywords from user input
+    // 2) Scores each knowledgeBase entry using multiple data fields
+    // 3) Prioritizes matches based on severity and red flags
+    // 4) Returns contextually rich responses
+    function findBestMatches(userText) {
+      const tokens = wordsFrom(userText);
+      if (tokens.length === 0) return [];
+
+      // Score each entry using comprehensive data
+      const scored = knowledgeBase.map(entry => {
+        let score = 0;
+        
+        // Primary keyword matching (highest weight)
+        for (const kw of entry.keywords) {
+          if (normalize(userText).includes(normalize(kw))) {
+            score += 5; // increased weight for keyword matches
+          }
+        }
+        
+        // Symptom matching
+        for (const s of entry.symptoms) {
+          if (tokens.includes(normalize(s))) score += 3;
+        }
+        
+        // Early warning signs matching
+        if (entry.earlyWarning) {
+          for (const ew of entry.earlyWarning) {
+            if (tokens.includes(normalize(ew))) score += 2;
+          }
+        }
+        
+        // Red flag symptoms (urgent - higher priority)
+        if (entry.redFlags) {
+          for (const rf of entry.redFlags) {
+            if (tokens.includes(normalize(rf))) score += 8; // high priority for red flags
+          }
+        }
+        
+        // Related conditions matching
+        if (entry.related) {
+          for (const rel of entry.related) {
+            if (normalize(userText).includes(normalize(rel))) score += 2;
+          }
+        }
+        
+        // Disease name variations
+        if (normalize(userText).includes(normalize(entry.disease))) {
+          score += 6;
+        }
+        
+        // Category-based matching for general queries
+        if (entry.category && normalize(userText).includes(entry.category)) {
+          score += 1;
+        }
+
+        return { entry, score };
+      });
+
+      // Sort by score descending
+      scored.sort((a,b) => b.score - a.score);
+
+      const bestScore = scored.length ? scored[0].score : 0;
+      if (bestScore === 0) return [];
+
+      // More nuanced threshold based on score ranges
+      let threshold;
+      if (bestScore >= 8) threshold = Math.max(4, Math.floor(bestScore * 0.6)); // High confidence
+      else if (bestScore >= 4) threshold = Math.max(2, Math.floor(bestScore * 0.7)); // Medium confidence
+      else threshold = 1; // Low confidence, be more inclusive
+
+      return scored.filter(s => s.score >= threshold).map(s => ({...s.entry, score: s.score}));
+    }
+
+    // Question classification system to identify question types
+    function classifyQuestion(userText) {
+      const text = normalize(userText);
+      
+      // Define question patterns and their priorities
+      const questionTypes = [
+        {
+          type: 'symptoms',
+          patterns: ['what are the symptoms', 'symptoms of', 'signs of', 'how do i know if', 'what does it feel like', 'how can i tell'],
+          priority: 1
+        },
+        {
+          type: 'treatment',
+          patterns: ['how to treat', 'treatment for', 'cure for', 'medicine for', 'medication for', 'how to get rid of', 'therapy for'],
+          priority: 1
+        },
+        {
+          type: 'causes',
+          patterns: ['what causes', 'why do i have', 'how do you get', 'what leads to', 'reason for', 'cause of'],
+          priority: 1
+        },
+        {
+          type: 'prevention',
+          patterns: ['how to prevent', 'prevent', 'avoid getting', 'stop from getting', 'prevention of', 'how to avoid'],
+          priority: 1
+        },
+        {
+          type: 'duration',
+          patterns: ['how long does', 'duration of', 'when will it go away', 'recovery time', 'how long to recover'],
+          priority: 1
+        },
+        {
+          type: 'complications',
+          patterns: ['complications of', 'what happens if', 'dangers of', 'risks of', 'serious effects'],
+          priority: 1
+        },
+        {
+          type: 'when_to_see_doctor',
+          patterns: ['when to see doctor', 'should i see a doctor', 'when to get help', 'emergency signs', 'urgent care'],
+          priority: 1
+        },
+        {
+          type: 'home_care',
+          patterns: ['home remedies', 'self care', 'what can i do at home', 'home treatment', 'natural remedies'],
+          priority: 1
+        },
+        {
+          type: 'general_info',
+          patterns: ['what is', 'tell me about', 'information about', 'explain', 'describe'],
+          priority: 2
+        }
+      ];
+      
+      // Find matching question types
+      const matches = [];
+      for (const qType of questionTypes) {
+        for (const pattern of qType.patterns) {
+          if (text.includes(pattern)) {
+            matches.push({ type: qType.type, priority: qType.priority, pattern });
+            break; // Only count each type once
+          }
+        }
+      }
+      
+      // Sort by priority and return the best match
+      matches.sort((a, b) => a.priority - b.priority);
+      return matches.length > 0 ? matches[0].type : 'general_info';
+    }
+    
+    // Generate contextual response based on question type and matched condition
+    function generateContextualResponse(questionType, entry, userText) {
+      const hasRedFlags = entry.redFlags && entry.redFlags.some(rf => 
+        normalize(userText).includes(normalize(rf))
+      );
+      
+      let response = "Avatar: ";
+      
+      switch (questionType) {
+        case 'symptoms':
+          response += `The main symptoms of ${entry.disease} include: ${entry.symptoms.join(", ")}.`;
+          if (entry.earlyWarning && entry.earlyWarning.length > 0) {
+            response += ` Early warning signs may include: ${entry.earlyWarning.join(", ")}.`;
+          }
+          if (entry.redFlags && entry.redFlags.length > 0) {
+            response += ` ⚠️ Seek immediate medical attention if you experience: ${entry.redFlags.join(", ")}.`;
+          }
+          break;
+          
+        case 'treatment':
+          if (entry.treatment) {
+            response += `Treatment for ${entry.disease}: ${entry.treatment}`;
+          } else {
+            response += `I don't have specific treatment information for ${entry.disease} in my database.`;
+          }
+          if (entry.homeCare) {
+            response += ` For home care: ${entry.homeCare}`;
+          }
+          break;
+          
+        case 'causes':
+          if (entry.causes) {
+            response += `${entry.disease} is caused by: ${entry.causes}`;
+          } else {
+            response += `I don't have specific cause information for ${entry.disease} in my database.`;
+          }
+          if (entry.riskFactors) {
+            response += ` Risk factors include: ${entry.riskFactors}`;
+          }
+          break;
+          
+        case 'prevention':
+          if (entry.prevention) {
+            response += `To prevent ${entry.disease}: ${entry.prevention}`;
+          } else {
+            response += `I don't have specific prevention information for ${entry.disease} in my database.`;
+          }
+          break;
+          
+        case 'duration':
+          if (entry.prognosis) {
+            response += `Regarding the duration and outlook for ${entry.disease}: ${entry.prognosis}`;
+          } else {
+            response += `I don't have specific duration information for ${entry.disease} in my database. Recovery time can vary significantly between individuals.`;
+          }
+          break;
+          
+        case 'complications':
+          if (entry.complications) {
+            response += `Potential complications of ${entry.disease} include: ${entry.complications}`;
+          } else {
+            response += ` Remember to seek medical care if: ${entry.seekCare}`;
+          }
+          break;
+          
+        default: // general_info
+          response += entry.response.replace(/^Avatar:\s*/, ''); // Remove Avatar prefix if present
+          break;
+      }
+      
+      // Add red flag warning if applicable and not already included
+      if (hasRedFlags && !response.includes('⚠️') && entry.redFlags) {
+        const matchingRedFlags = entry.redFlags.filter(rf => normalize(userText).includes(normalize(rf)));
+        if (matchingRedFlags.length > 0) {
+          response += ` \n\n⚠️ IMPORTANT: You mentioned symptoms that could be serious (${matchingRedFlags.join(", ")}). ${entry.seekCare || "Please seek immediate medical attention."}`;
+        }
+      }
+      
+      return response;
+    }
+
+    // Enhanced response composition with question-aware contextual responses
+    async function composeResponse(userText) {
+      // First try the external API for the most up-to-date information
+      try {
+        console.log('Calling Gemini API for question:', userText);
+        const geminiResponse = await callGeminiAPI(userText);
+        
+        if (geminiResponse && geminiResponse.trim()) {
+          console.log('Gemini API returned response');
+          
+          // Always store the API response in local knowledge base for future reference
+          if (isMedicalResponse(geminiResponse) || isMedicalResponse(userText)) {
+            console.log('Storing API response in knowledge base...');
+            try {
+              await learnFromGeminiResponse(userText, geminiResponse);
+              console.log('Successfully stored API response');
+            } catch (learnError) {
+              console.error('Error storing API response:', learnError);
+              // Continue with the response even if storage fails
+            }
+          }
+          
+          // Return the API response
+          return `Avatar: ${geminiResponse} (Source: Medical Knowledge Base) Consult a doctor if you have further concerns.`;
+        }
+      } catch (error) {
+        console.error('Gemini API error, falling back to local knowledge:', error);
+        // Continue to local knowledge base fallback
+      }
+      
+      // Fall back to local knowledge base if API fails or returns nothing
+      const matches = findBestMatches(userText);
+      if (matches.length === 0) {
+        return `Avatar: I couldn't find information about that in my knowledge base. Could you rephrase your medical question or list specific symptoms? I can currently recognize diseases like ${knowledgeBase.slice(0,3).map(e=>e.disease).join(", ")}. Consult a doctor if you have further concerns.`;
+      }
+
+      // Classify the question type
+      const questionType = classifyQuestion(userText);
+      console.log('Question classified as:', questionType);
+
+      // Check for red flag symptoms in user input for urgent warnings
+      const hasRedFlags = matches.some(m => 
+        m.redFlags && m.redFlags.some(rf => 
+          normalize(userText).includes(normalize(rf))
+        )
+      );
+
+      // Single strong match - provide contextual response based on question type
+      if (matches.length === 1) {
+        const entry = matches[0];
+        let response = generateContextualResponse(questionType, entry, userText);
+        // Add source information
+        if (entry.source === 'gemini-learned') {
+          response += " (Source: Medical Knowledge Base)";
+        } else {
+          response += " (Source: Local Knowledge)";
+        }
+        return response + " Consult a doctor if you have further concerns.";
+      }
+
+      // Multiple matches - enhanced contextual response
+      let text = "Avatar: I found multiple possible matches based on your input:\n\n";
+      
+      // Prioritize by severity and red flags
+      const sortedMatches = matches.sort((a, b) => {
+        const aHasRedFlags = a.redFlags && a.redFlags.some(rf => normalize(userText).includes(normalize(rf)));
+        const bHasRedFlags = b.redFlags && b.redFlags.some(rf => normalize(userText).includes(normalize(rf)));
+        
+        if (aHasRedFlags && !bHasRedFlags) return -1;
+        if (!aHasRedFlags && bHasRedFlags) return 1;
+        
+        const severityOrder = { severe: 3, moderate: 2, mild: 1 };
+        return (severityOrder[b.severity] || 1) - (severityOrder[a.severity] || 1);
+      });
+
+      // For multiple matches, provide question-specific information for each
+      text += sortedMatches.slice(0, 3).map(m => {
+        let matchText = `• **${m.disease}** (${m.severity || 'moderate'})`;
+        
+        // Add question-specific information
+        switch (questionType) {
+          case 'symptoms':
+            matchText += `: Symptoms include ${m.symptoms.slice(0,4).join(", ")}`;
+            break;
+          case 'treatment':
+            matchText += `: ${m.treatment ? m.treatment.substring(0, 100) + '...' : 'Treatment information available'}`;
+            break;
+          case 'causes':
+            matchText += `: ${m.causes ? m.causes.substring(0, 100) + '...' : 'Cause information available'}`;
+            break;
+          case 'prevention':
+            matchText += `: ${m.prevention ? m.prevention.substring(0, 100) + '...' : 'Prevention information available'}`;
+            break;
+          default:
+            matchText += `: ${m.symptoms.slice(0,4).join(", ")}`;
+        }
+        
+        // Add red flag warning for this condition
+        const matchingRedFlags = m.redFlags ? m.redFlags.filter(rf => normalize(userText).includes(normalize(rf))) : [];
+        if (matchingRedFlags.length > 0) {
+          matchText += `\n  ⚠️ **Urgent symptoms detected:** ${matchingRedFlags.join(", ")}`;
+        }
+        
+        return matchText;
+      }).join("\n\n");
+
+      if (hasRedFlags) {
+        text += "\n\n🚨 **IMPORTANT**: Some symptoms you mentioned could indicate a serious condition. Please seek medical attention promptly.";
+      } else {
+        text += `\n\nFor more specific ${questionType === 'general_info' ? 'information' : questionType + ' details'}, please ask about a specific condition.`;
+      }
+      
+      return text + " Consult a doctor if you have further concerns.";
+    }
+
+    // ---------------------------
+    // Gemini API Integration
+    // ---------------------------
+    async function callGeminiAPI(userQuery) {
+      try {
+        const prompt = `You are Avatar, a medical education chatbot. A user asked: "${userQuery}"
+
+Provide a helpful, educational response about this medical topic. Always respond with medical information when asked about:
+- Symptoms, conditions, diseases
+- Treatments, medications, therapies
+- Health-related topics
+- Medical procedures or tests
+- Prevention and wellness
+
+Guidelines:
+- Be informative but non-diagnostic
+- Include when to seek medical care if relevant
+- Keep it concise but comprehensive
+- Always provide an educational response for medical queries
+
+Do not include "Avatar:" prefix in your response as it will be added automatically.`;
+
+        const requestBody = {
+          contents: [{
+            parts: [{
+              text: prompt
+            }]
+          }],
+          generationConfig: {
+            temperature: 0.7,
+            topK: 40,
+            topP: 0.95,
+            maxOutputTokens: 1024,
+          },
+          safetySettings: [
+            {
+              category: "HARM_CATEGORY_HARASSMENT",
+              threshold: "BLOCK_ONLY_HIGH"
+            },
+            {
+              category: "HARM_CATEGORY_HATE_SPEECH",
+              threshold: "BLOCK_ONLY_HIGH"
+            },
+            {
+              category: "HARM_CATEGORY_SEXUALLY_EXPLICIT",
+              threshold: "BLOCK_ONLY_HIGH"
+            },
+            {
+              category: "HARM_CATEGORY_DANGEROUS_CONTENT",
+              threshold: "BLOCK_ONLY_HIGH"
+            }
+          ]
+        };
+
+        console.log('Calling Gemini API with query:', userQuery);
+        console.log('Request body:', JSON.stringify(requestBody, null, 2));
+        
+        const response = await fetch(`${GEMINI_API_URL}?key=${GEMINI_API_KEY}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(requestBody)
+        });
+
+        console.log('Gemini API response status:', response.status);
+        console.log('Response headers:', response.headers);
+
+        if (!response.ok) {
+          const errorText = await response.text();
+          console.error('Gemini API error response:', errorText);
+          
+          // Try to parse error for more details
+          try {
+            const errorData = JSON.parse(errorText);
+            console.error('Parsed error:', errorData);
+          } catch (e) {
+            console.error('Could not parse error response');
+          }
+          
+          throw new Error(`Gemini API error: ${response.status} - ${errorText}`);
+        }
+
+        const data = await response.json();
+        console.log('Gemini API full response:', JSON.stringify(data, null, 2));
+        
+        // Handle different response scenarios
+        if (data.candidates && data.candidates.length > 0) {
+          const candidate = data.candidates[0];
+          console.log('First candidate:', candidate);
+          
+          // Check finish reason
+          if (candidate.finishReason) {
+            console.log('Finish reason:', candidate.finishReason);
+            
+            if (candidate.finishReason === 'SAFETY') {
+              return "I understand you're asking about a medical topic. While I need to be careful with certain content, I can still provide general educational information. Could you rephrase your question or ask about specific symptoms or conditions?";
+            }
+            
+            if (candidate.finishReason === 'RECITATION') {
+              return "I can provide information about this medical topic. Let me give you some general educational guidance on this subject.";
+            }
+          }
+          
+          // Get the actual content
+          if (candidate.content && candidate.content.parts && candidate.content.parts.length > 0) {
+            const text = candidate.content.parts[0].text;
+            if (text && text.trim()) {
+              console.log('Successfully got response text:', text);
+              return text.trim();
+            }
+          }
+        }
+        
+        // Check for prompt feedback
+        if (data.promptFeedback) {
+          console.log('Prompt feedback:', data.promptFeedback);
+          if (data.promptFeedback.blockReason) {
+            return "I can help with medical education topics. Could you rephrase your question about symptoms, conditions, or treatments?";
+          }
+        }
+        
+        console.log('No valid response content found');
+        return "I'd be happy to help with medical information. Could you ask about specific symptoms, conditions, or health topics?";
+        
+      } catch (error) {
+        console.error('Gemini API call failed:', error);
+        
+        // More specific error handling
+        if (error.message.includes('403')) {
+          throw new Error('API key authentication failed. Please check the API key.');
+        } else if (error.message.includes('429')) {
+          throw new Error('API rate limit exceeded. Please try again later.');
+        } else if (error.message.includes('400')) {
+          throw new Error('Invalid request format.');
+        }
+        
+        throw error;
+      }
+    }
+
+    // Helper functions for basic text extraction
+    function extractDiseaseFromQuery(query) {
+      // Simple extraction - look for common patterns
+      const patterns = [
+        /what is ([a-zA-Z\s]+)\?/i,
+        /about ([a-zA-Z\s]+)/i,
+        /([a-zA-Z\s]+) symptoms/i,
+        /([a-zA-Z\s]+) treatment/i,
+        /([a-zA-Z\s]+) disease/i,
+        /([a-zA-Z\s]+) condition/i
+      ];
+      
+      for (const pattern of patterns) {
+        const match = query.match(pattern);
+        if (match && match[1]) {
+          return match[1].trim();
+        }
+      }
+      
+      // Fallback: use first few words
+      return query.split(' ').slice(0, 3).join(' ').replace(/[^a-zA-Z\s]/g, '').trim() || 'Unknown Condition';
+    }
+    
+    function extractSymptomsFromText(text) {
+      const commonSymptoms = [
+        'fever', 'cough', 'headache', 'nausea', 'vomiting', 'diarrhea', 'fatigue',
+        'pain', 'ache', 'sore throat', 'runny nose', 'sneezing', 'chills',
+        'weakness', 'dizziness', 'shortness of breath', 'chest pain', 'abdominal pain'
+      ];
+      
+      const foundSymptoms = [];
+      const lowerText = text.toLowerCase();
+      
+      for (const symptom of commonSymptoms) {
+        if (lowerText.includes(symptom)) {
+          foundSymptoms.push(symptom);
+        }
+      }
+      
+      return foundSymptoms.length > 0 ? foundSymptoms : ['symptoms mentioned'];
+    }
+    
+    function extractKeywordsFromText(text) {
+      const words = text.toLowerCase().match(/\b[a-zA-Z]{3,}\b/g) || [];
+      const medicalWords = words.filter(word => {
+        return word.length > 3 && !['this', 'that', 'with', 'have', 'been', 'will', 'from', 'they', 'were', 'said', 'each', 'which', 'their', 'time', 'would', 'there', 'could', 'other'].includes(word);
+      });
+      
+      return [...new Set(medicalWords)].slice(0, 10);
+    }
+    
+    // Check if response is medical-related
+    function isMedicalResponse(response) {
+      const medicalKeywords = [
+        'symptom', 'disease', 'condition', 'treatment', 'medical', 'health',
+        'doctor', 'physician', 'diagnosis', 'therapy', 'medication', 'infection',
+        'pain', 'fever', 'cough', 'headache', 'nausea', 'fatigue', 'patient',
+        'clinical', 'syndrome', 'disorder', 'illness', 'healthcare'
+      ];
+      
+      const lowerResponse = response.toLowerCase();
+      return medicalKeywords.some(keyword => lowerResponse.includes(keyword));
+    }
+    
+    // Save knowledge base to localStorage
+    function saveKnowledgeBase() {
+      try {
+        localStorage.setItem('avatar_knowledge_base', JSON.stringify(knowledgeBase));
+        console.log('Knowledge base saved to localStorage');
+      } catch (error) {
+        console.warn('Could not save to localStorage:', error);
+      }
+    }
+    
+    // Load knowledge base from localStorage
+    function loadKnowledgeBase() {
+      try {
+        const saved = localStorage.getItem('avatar_knowledge_base');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) {
+            // Merge with existing entries, avoiding duplicates
+            const existingIds = new Set(knowledgeBase.map(entry => entry.id));
+            const newEntries = parsed.filter(entry => !existingIds.has(entry.id));
+            knowledgeBase.push(...newEntries);
+            console.log(`Loaded ${newEntries.length} entries from localStorage`);
+          }
+        }
+      } catch (error) {
+        console.warn('Could not load from localStorage:', error);
+      }
+    }
+
+    // Learn from Gemini response and store in knowledge base
+    async function learnFromGeminiResponse(userQuery, geminiResponse) {
+      try {
+        console.log('Attempting to learn from Gemini response:', geminiResponse.substring(0, 100));
+        
+        // Always store the basic response first, then try to extract structured data
+        const basicEntry = {
+          id: Date.now(),
+          disease: extractDiseaseFromQuery(userQuery),
+          category: "other",
+          icdCode: "",
+          severity: "moderate",
+          symptoms: extractSymptomsFromText(userQuery + " " + geminiResponse),
+          earlyWarning: [],
+          redFlags: [],
+          causes: "",
+          riskFactors: "",
+          treatment: "",
+          homeCare: "",
+          seekCare: "",
+          prevention: "",
+          prognosis: "",
+          complications: "",
+          differential: "",
+          ageGroups: "",
+          keywords: extractKeywordsFromText(userQuery + " " + geminiResponse),
+          related: [],
+          response: geminiResponse,
+          source: "gemini-learned",
+          originalQuery: userQuery,
+          timestamp: new Date().toISOString()
+        };
+        
+        // Try to extract more detailed information
+        try {
+          const extractedInfo = await extractMedicalInfo(userQuery, geminiResponse);
+          if (extractedInfo && typeof extractedInfo === 'object') {
+            // Merge extracted info with basic entry
+            if (extractedInfo.disease && extractedInfo.disease.trim()) {
+              basicEntry.disease = extractedInfo.disease;
+            }
+            if (extractedInfo.category) {
+              basicEntry.category = extractedInfo.category;
+            }
+            if (extractedInfo.severity) {
+              basicEntry.severity = extractedInfo.severity;
+            }
+            if (extractedInfo.symptoms && Array.isArray(extractedInfo.symptoms) && extractedInfo.symptoms.length > 0) {
+              basicEntry.symptoms = [...new Set([...basicEntry.symptoms, ...extractedInfo.symptoms])];
+            }
+            if (extractedInfo.earlyWarning && Array.isArray(extractedInfo.earlyWarning)) {
+              basicEntry.earlyWarning = extractedInfo.earlyWarning;
+            }
+            if (extractedInfo.redFlags && Array.isArray(extractedInfo.redFlags)) {
+              basicEntry.redFlags = extractedInfo.redFlags;
+            }
+            if (extractedInfo.causes) {
+              basicEntry.causes = extractedInfo.causes;
+            }
+            if (extractedInfo.treatment) {
+              basicEntry.treatment = extractedInfo.treatment;
+            }
+            if (extractedInfo.homeCare) {
+              basicEntry.homeCare = extractedInfo.homeCare;
+            }
+            if (extractedInfo.seekCare) {
+              basicEntry.seekCare = extractedInfo.seekCare;
+            }
+            if (extractedInfo.prevention) {
+              basicEntry.prevention = extractedInfo.prevention;
+            }
+            if (extractedInfo.keywords && Array.isArray(extractedInfo.keywords)) {
+              basicEntry.keywords = [...new Set([...basicEntry.keywords, ...extractedInfo.keywords])];
+            }
+            if (extractedInfo.related && Array.isArray(extractedInfo.related)) {
+              basicEntry.related = extractedInfo.related;
+            }
+          }
+        } catch (extractError) {
+          console.log('Could not extract detailed info, using basic entry:', extractError);
+        }
+
+        // Always add the entry to knowledge base
+        knowledgeBase.push(basicEntry);
+        console.log(`Successfully learned and stored: ${basicEntry.disease} (ID: ${basicEntry.id})`);
+        console.log(`Knowledge base now contains ${knowledgeBase.length} entries`);
+        
+        // Trigger a save to localStorage if available
+        saveKnowledgeBase();
+        
+      } catch (error) {
+        console.error('Error in learnFromGeminiResponse:', error);
+        
+        // Fallback: store minimal entry
+        const fallbackEntry = {
+          id: Date.now(),
+          disease: userQuery.substring(0, 50),
+          category: "other",
+          icdCode: "",
+          severity: "moderate",
+          symptoms: ["unknown"],
+          earlyWarning: [],
+          redFlags: [],
+          causes: "",
+          riskFactors: "",
+          treatment: "",
+          homeCare: "",
+          seekCare: "",
+          prevention: "",
+          prognosis: "",
+          complications: "",
+          differential: "",
+          ageGroups: "",
+          keywords: [userQuery.toLowerCase()],
+          related: [],
+          response: geminiResponse,
+          source: "gemini-learned",
+          originalQuery: userQuery,
+          timestamp: new Date().toISOString(),
+          error: "Failed to parse properly"
+        };
+        
+        knowledgeBase.push(fallbackEntry);
+        console.log('Stored fallback entry due to parsing error');
+      }
+    }
+
+    // Extract medical information from Gemini response
+    async function extractMedicalInfo(userQuery, geminiResponse) {
+      try {
+        console.log('Extracting medical info from response');
+        
+        // Simplified extraction that's more reliable
+        const extractPrompt = `Extract medical information from this conversation:
+
+User asked: "${userQuery}"
+Response: "${geminiResponse}"
+
+Return a JSON object with any medical information you can find:
+{
+  "disease": "condition name if mentioned",
+  "symptoms": ["any symptoms mentioned"],
+  "treatment": "any treatment mentioned",
+  "keywords": ["important medical terms"]
+}
+
+Return only valid JSON.`;
+
+        const requestBody = {
+          contents: [{
+            parts: [{
+              text: extractPrompt
+            }]
+          }],
+          generationConfig: {
+            temperature: 0.1,
+            maxOutputTokens: 256,
+          }
+        };
+
+        const response = await fetch(`${GEMINI_API_URL}?key=${GEMINI_API_KEY}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(requestBody)
+        });
+
+        if (!response.ok) {
+          console.error(`Gemini extraction API error: ${response.status}`);
+          return null;
+        }
+
+        const data = await response.json();
+        const jsonText = data.candidates?.[0]?.content?.parts?.[0]?.text;
+        
+        if (jsonText) {
+          console.log('Raw extraction response:', jsonText);
+          
+          try {
+            // More robust JSON extraction
+            let cleanJson = jsonText.trim();
+            
+            // Remove markdown code blocks
+            cleanJson = cleanJson.replace(/```json\s*|```\s*/g, '');
+            
+            // Find JSON object boundaries
+            const jsonStart = cleanJson.indexOf('{');
+            const jsonEnd = cleanJson.lastIndexOf('}');
+            
+            if (jsonStart !== -1 && jsonEnd !== -1 && jsonEnd > jsonStart) {
+              cleanJson = cleanJson.substring(jsonStart, jsonEnd + 1);
+              const parsed = JSON.parse(cleanJson);
+              console.log('Successfully parsed extraction result:', parsed);
+              return parsed;
+            }
+          } catch (parseError) {
+            console.log('JSON parsing failed, trying alternative approach:', parseError);
+            
+            // Try to extract basic info manually
+            const fallbackInfo = {
+              disease: extractDiseaseFromQuery(userQuery),
+              symptoms: extractSymptomsFromText(geminiResponse),
+              keywords: extractKeywordsFromText(geminiResponse)
+            };
+            
+            console.log('Using fallback extraction:', fallbackInfo);
+            return fallbackInfo;
+          }
+        }
+        
+        return null;
+      } catch (error) {
+        console.error('Error extracting medical info:', error);
+        return null;
+      }
+    }
+
+    // ---------------------------
+    // Message handling
+    // ---------------------------
+    async function handleUserMessage(rawText) {
+      const text = rawText.trim();
+      if (!text) return;
+
+      // Show user message bubble
+      appendMessage("user", text);
+
+      // Clear input
+      userInput.value = "";
+
+      // Show typing indicator and then deliver response
+      const stopTyping = showTypingIndicator();
+
+      // small simulated processing delay for UX
+      setTimeout(async () => {
+        try {
+          // Compose bot response using symbolic logic + Gemini fallback
+          const botText = await composeResponse(text);
+          // remove typing indicator and append
+          stopTyping();
+          appendMessage("bot", botText);
+        } catch (error) {
+          console.error('Error handling message:', error);
+          stopTyping();
+          appendMessage("bot", "Avatar: I'm experiencing technical difficulties. Please try again later. Consult a doctor if you have further concerns.");
+        }
+      }, 700 + Math.random() * 700);
+    }
+
+    // Calculator state
+    let calcState = {
+      display: '0',
+      previousValue: null,
+      operation: null,
+      waitingForOperand: false,
+      memory: 0
+    };
+
+    // Calculator functions
+    function formatNumber(num) {
+      if (fullPrecision.checked) {
+        // Force full precision display
+        if (typeof num === 'number') {
+          if (Number.isInteger(num)) {
+            return num.toString();
+          } else {
+            // Use maximum precision available
+            return num.toPrecision(21).replace(/\.?0+$/, '');
+          }
+        }
+        return num.toString();
+      } else {
+        // Standard formatting
+        return parseFloat(num).toString();
+      }
+    }
+
+    function updateCalcDisplay() {
+      calcDisplay.textContent = formatNumber(calcState.display);
+    }
+
+    function inputNumber(num) {
+      if (calcState.waitingForOperand) {
+        calcState.display = num;
+        calcState.waitingForOperand = false;
+      } else {
+        calcState.display = calcState.display === '0' ? num : calcState.display + num;
+      }
+      updateCalcDisplay();
+    }
+
+    function inputDecimal() {
+      if (calcState.waitingForOperand) {
+        calcState.display = '0.';
+        calcState.waitingForOperand = false;
+      } else if (calcState.display.indexOf('.') === -1) {
+        calcState.display += '.';
+      }
+      updateCalcDisplay();
+    }
+
+    function clear() {
+      calcState.display = '0';
+      calcState.previousValue = null;
+      calcState.operation = null;
+      calcState.waitingForOperand = false;
+      updateCalcDisplay();
+    }
+
+    function clearEntry() {
+      calcState.display = '0';
+      updateCalcDisplay();
+    }
+
+    function backspace() {
+      if (calcState.display.length > 1) {
+        calcState.display = calcState.display.slice(0, -1);
+      } else {
+        calcState.display = '0';
+      }
+      updateCalcDisplay();
+    }
+
+    function calculate(firstOperand, secondOperand, operation) {
+      const first = parseFloat(firstOperand);
+      const second = parseFloat(secondOperand);
+      
+      switch (operation) {
+        case '+':
+          return first + second;
+        case '-':
+          return first - second;
+        case '*':
+          return first * second;
+        case '/':
+          return second !== 0 ? first / second : 'Error';
+        case 'pow':
+          return Math.pow(first, second);
+        case 'mod':
+          return first % second;
+        default:
+          return second;
+      }
+    }
+
+    function performOperation(nextOperation) {
+      const inputValue = parseFloat(calcState.display);
+      
+      if (calcState.previousValue === null) {
+        calcState.previousValue = inputValue;
+      } else if (calcState.operation) {
+        const currentValue = calcState.previousValue || 0;
+        const newValue = calculate(currentValue, inputValue, calcState.operation);
+        
+        calcState.display = String(newValue);
+        calcState.previousValue = newValue;
+        updateCalcDisplay();
+      }
+      
+      calcState.waitingForOperand = true;
+      calcState.operation = nextOperation;
+    }
+
+    function performFunction(func) {
+      const value = parseFloat(calcState.display);
+      let result;
+      
+      try {
+        switch (func) {
+          case 'sin':
+            result = Math.sin(value);
+            break;
+          case 'cos':
+            result = Math.cos(value);
+            break;
+          case 'tan':
+            result = Math.tan(value);
+            break;
+          case 'asin':
+            result = Math.asin(value);
+            break;
+          case 'acos':
+            result = Math.acos(value);
+            break;
+          case 'atan':
+            result = Math.atan(value);
+            break;
+          case 'log':
+            result = Math.log10(value);
+            break;
+          case 'ln':
+            result = Math.log(value);
+            break;
+          case 'sqrt':
+            result = Math.sqrt(value);
+            break;
+          case 'cbrt':
+            result = Math.cbrt(value);
+            break;
+          case 'exp':
+            result = Math.exp(value);
+            break;
+          case 'factorial':
+            if (value < 0 || !Number.isInteger(value)) {
+              result = 'Error';
+            } else {
+              result = 1;
+              for (let i = 2; i <= value; i++) {
+                result *= i;
+              }
+            }
+            break;
+          case 'reciprocal':
+            result = value !== 0 ? 1 / value : 'Error';
+            break;
+          case 'abs':
+            result = Math.abs(value);
+            break;
+          case 'negate':
+            result = -value;
+            break;
+          case 'percent':
+            result = value / 100;
+            break;
+          case 'pi':
+            result = Math.PI;
+            break;
+          case 'e':
+            result = Math.E;
+            break;
+          default:
+            result = value;
+        }
+        
+        calcState.display = String(result);
+        calcState.waitingForOperand = true;
+        updateCalcDisplay();
+      } catch (error) {
+        calcState.display = 'Error';
+        updateCalcDisplay();
+      }
+    }
+
+    // Calculator event listeners
+    calculatorBtn.addEventListener('click', () => {
+      calculatorPanel.classList.add('open');
+      calculatorPanel.setAttribute('aria-hidden', 'false');
+    });
+
+    closeCalculator.addEventListener('click', () => {
+      calculatorPanel.classList.remove('open');
+      calculatorPanel.setAttribute('aria-hidden', 'true');
+    });
+
+    // Calculator button event delegation
+    document.querySelector('.calc-buttons').addEventListener('click', (e) => {
+      const button = e.target.closest('.calc-btn');
+      if (!button) return;
+      
+      if (button.dataset.num) {
+        inputNumber(button.dataset.num);
+      } else if (button.dataset.op) {
+        performOperation(button.dataset.op);
+      } else if (button.dataset.func) {
+        if (button.dataset.func === 'pow') {
+          performOperation('pow');
+        } else {
+          performFunction(button.dataset.func);
+        }
+      } else if (button.dataset.action) {
+        switch (button.dataset.action) {
+          case 'clear':
+            clear();
+            break;
+          case 'clearEntry':
+            clearEntry();
+            break;
+          case 'backspace':
+            backspace();
+            break;
+          case 'decimal':
+            inputDecimal();
+            break;
+          case 'equals':
+            performOperation(null);
+            break;
+        }
+      }
+    });
+
+    // Keyboard support for calculator
+    document.addEventListener('keydown', (e) => {
+      if (!calculatorPanel.classList.contains('open')) return;
+      
+      const key = e.key;
+      e.preventDefault();
+      
+      if (key >= '0' && key <= '9') {
+        inputNumber(key);
+      } else if (key === '.') {
+        inputDecimal();
+      } else if (key === '+' || key === '-' || key === '*' || key === '/') {
+        performOperation(key);
+      } else if (key === 'Enter' || key === '=') {
+        performOperation(null);
+      } else if (key === 'Escape') {
+        clear();
+      } else if (key === 'Backspace') {
+        backspace();
+      }
+    });
+
+    // ---------------------------
+    // Event wiring
+    // ---------------------------
+    sendBtn.addEventListener("click", () => handleUserMessage(userInput.value));
+    userInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        handleUserMessage(userInput.value);
+      }
+    });
+
+    clearBtn.addEventListener("click", () => {
+      messagesEl.innerHTML = "";
+      // re-add a friendly intro message from Avatar
+      setTimeout(()=> {
+        appendMessage("bot", "Avatar: Hi! I am Avatar — ask me about symptoms or diseases and I'll share educational guidance. I do not provide medical diagnoses. Consult a doctor if you have further concerns.");
+      }, 120);
+    });
+
+    // Load saved knowledge base on startup
+    loadKnowledgeBase();
+    
+    // Initialize with a welcome message
+    setTimeout(() => {
+      appendMessage("bot", "Avatar: Hello! I am Avatar, your AI-enhanced medical education assistant. Ask me about symptoms, diseases, or health topics, and I will provide educational guidance on what they usually mean and when to seek medical help. I am here for educational purposes only and continuously learn from your questions to better assist you. How can I help you today? Consult a doctor if you have further concerns.");
+    }, 300);
+
+    // ---------------------------
+    // Admin panel control
+    // ---------------------------
+
+    function openAdmin() {
+      adminPanel.classList.add("open");
+      adminPanel.setAttribute("aria-hidden", "false");
+      adminPassword.value = "";
+      passwordMsg.textContent = "";
+      adminContent.style.display = "none";
+      passwordGate.style.display = "flex";
+    }
+    function closeAdminPanel() {
+      adminPanel.classList.remove("open");
+      adminPanel.setAttribute("aria-hidden", "true");
+      dataViewer.style.display = "none";
+      dataList.innerHTML = "";
+    }
+
+    adminToggle.addEventListener("click", openAdmin);
+    quickAdmin.addEventListener("click", openAdmin);
+    closeAdmin.addEventListener("click", closeAdminPanel);
+
+    // Unlock admin with password 'gemini123'
+    unlockBtn.addEventListener("click", () => {
+      const pw = adminPassword.value || "";
+      if (pw === "gemini123") {
+        passwordMsg.style.color = "var(--accent1)";
+        passwordMsg.textContent = "Unlocked. You may add/view data below.";
+        passwordGate.style.display = "none";
+        adminContent.style.display = "flex";
+      } else {
+        passwordMsg.style.color = "#fca5a5";
+        passwordMsg.textContent = "Incorrect password. Hint: case-sensitive.";
+      }
+    });
+
+    // Severity button handling
+    document.querySelectorAll('.severity-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.severity-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    // Clear form function
+    function clearAdminForm() {
+      diseaseName.value = "";
+      categorySelect.value = "";
+      icdCode.value = "";
+      symptomsInput.value = "";
+      earlySignsInput.value = "";
+      redFlagsInput.value = "";
+      causesText.value = "";
+      riskFactorsText.value = "";
+      treatmentText.value = "";
+      homeCareText.value = "";
+      seekCareText.value = "";
+      preventionText.value = "";
+      prognosisText.value = "";
+      complicationsText.value = "";
+      differentialInput.value = "";
+      ageGroupsInput.value = "";
+      responseText.value = "";
+      keywordsInput.value = "";
+      relatedInput.value = "";
+      document.querySelectorAll('.severity-btn').forEach(b => b.classList.remove('active'));
+    }
+
+    // Add new comprehensive disease data to the in-memory knowledgeBase
+    addDataBtn.addEventListener("click", () => {
+      const dname = diseaseName.value.trim();
+      const syms = symptomsInput.value.split(",").map(s=>s.trim()).filter(Boolean);
+      const resp = responseText.value.trim();
+
+      if (!dname || syms.length === 0 || !resp) {
+        appendMessage("bot", "Avatar: Please provide at minimum a disease name, symptoms, and educational response before adding. Consult a doctor if you have further concerns.");
+        return;
+      }
+
+      // Get selected severity
+      const selectedSeverity = document.querySelector('.severity-btn.active');
+      const severity = selectedSeverity ? selectedSeverity.dataset.severity : 'moderate';
+
+      // Build comprehensive keywords
+      const baseKeywords = [dname.toLowerCase(), ...syms.map(s=>s.toLowerCase())];
+      const additionalKeywords = keywordsInput.value.split(",").map(s=>s.trim().toLowerCase()).filter(Boolean);
+      const allKeywords = [...new Set([...baseKeywords, ...additionalKeywords])];
+
+      // Create comprehensive entry
+      const newEntry = {
+        id: Date.now(),
+        disease: dname,
+        category: categorySelect.value || "other",
+        icdCode: icdCode.value.trim(),
+        severity: severity,
+        symptoms: syms,
+        earlyWarning: earlySignsInput.value.split(",").map(s=>s.trim()).filter(Boolean),
+        redFlags: redFlagsInput.value.split(",").map(s=>s.trim()).filter(Boolean),
+        causes: causesText.value.trim(),
+        riskFactors: riskFactorsText.value.trim(),
+        treatment: treatmentText.value.trim(),
+        homeCare: homeCareText.value.trim(),
+        seekCare: seekCareText.value.trim(),
+        prevention: preventionText.value.trim(),
+        prognosis: prognosisText.value.trim(),
+        complications: complicationsText.value.trim(),
+        differential: differentialInput.value.trim(),
+        ageGroups: ageGroupsInput.value.trim(),
+        keywords: allKeywords,
+        related: relatedInput.value.split(",").map(s=>s.trim()).filter(Boolean),
+        response: resp.startsWith("Avatar:") ? resp : `Avatar: ${resp}`
+      };
+
+      knowledgeBase.push(newEntry);
+      saveKnowledgeBase(); // Save after manual addition
+      clearAdminForm();
+      appendMessage("bot", `Avatar: Comprehensive data for "${newEntry.disease}" has been added to the knowledge base with ${Object.keys(newEntry).length} data fields. Total entries: ${knowledgeBase.length}. Consult a doctor if you have further concerns.`);
+    });
+
+    // Clear form button
+    clearFormBtn.addEventListener("click", clearAdminForm);
+
+    // View data button
+    viewDataBtn.addEventListener("click", () => {
+      dataViewer.style.display = dataViewer.style.display === "flex" ? "none" : "flex";
+      if (typeof allDataViewer !== 'undefined') {
+        allDataViewer.style.display = "none"; // Hide all data viewer
+      }
+      renderDataList();
+    });
+    
+    // View all data button
+    const viewAllDataBtn = document.getElementById("viewAllDataBtn");
+    const allDataViewer = document.getElementById("allDataViewer");
+    const allDataList = document.getElementById("allDataList");
+    const dataSourceFilter = document.getElementById("dataSourceFilter");
+    const dataCount = document.getElementById("dataCount");
+    
+    viewAllDataBtn.addEventListener("click", () => {
+      allDataViewer.style.display = allDataViewer.style.display === "flex" ? "none" : "flex";
+      dataViewer.style.display = "none"; // Hide simple data viewer
+      renderAllDataList();
+    });
+    
+    // Filter change handler
+    dataSourceFilter.addEventListener("change", () => {
+      renderAllDataList();
+    });
+
+    // Render the current in-memory data inside admin panel with comprehensive view
+    function renderDataList() {
+      dataList.innerHTML = "";
+      if (knowledgeBase.length === 0) {
+        dataList.innerHTML = '<div class="hint">No data available.</div>';
+        return;
+      }
+      for (const entry of knowledgeBase.slice().reverse()) {
+        const item = document.createElement("div");
+        item.className = "data-item";
+        
+        // Build comprehensive display
+        let detailsHtml = `
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div style="font-weight:700">${escapeHtml(entry.disease)}</div>
+            <div style="font-size:12px;color:var(--muted)">#${entry.id} | ${entry.category || 'N/A'} | ${entry.severity || 'N/A'}</div>
+          </div>
+          <div style="margin-top:6px;color:var(--muted);font-size:12px">
+            <strong>Symptoms:</strong> ${escapeHtml(entry.symptoms.join(", "))}
+          </div>`;
+        
+        if (entry.redFlags && entry.redFlags.length > 0) {
+          detailsHtml += `<div style="margin-top:4px;color:#fca5a5;font-size:12px">
+            <strong>🚩 Red Flags:</strong> ${escapeHtml(entry.redFlags.join(", "))}
+          </div>`;
+        }
+        
+        if (entry.treatment) {
+          detailsHtml += `<div style="margin-top:4px;color:var(--muted);font-size:12px">
+            <strong>Treatment:</strong> ${escapeHtml(entry.treatment.substring(0, 100))}${entry.treatment.length > 100 ? '...' : ''}
+          </div>`;
+        }
+        
+        if (entry.prevention) {
+          detailsHtml += `<div style="margin-top:4px;color:var(--accent1);font-size:12px">
+            <strong>Prevention:</strong> ${escapeHtml(entry.prevention.substring(0, 80))}${entry.prevention.length > 80 ? '...' : ''}
+          </div>`;
+        }
+        
+        detailsHtml += `<div style="margin-top:6px;color:var(--muted);font-size:12px">
+          <strong>Keywords:</strong> ${escapeHtml(entry.keywords.slice(0, 8).join(", "))}${entry.keywords.length > 8 ? '...' : ''}
+        </div>`;
+        
+        item.innerHTML = detailsHtml;
+        dataList.appendChild(item);
+      }
+    }
+    
+    // Render all data with enhanced filtering and source information
+    function renderAllDataList() {
+      const filterValue = dataSourceFilter.value;
+      let filteredData = knowledgeBase;
+      
+      // Apply filter
+      if (filterValue === "manual") {
+        filteredData = knowledgeBase.filter(entry => !entry.source || entry.source !== "gemini-learned");
+      } else if (filterValue === "gemini-learned") {
+        filteredData = knowledgeBase.filter(entry => entry.source === "gemini-learned");
+      }
+      
+      // Update count
+      const manualCount = knowledgeBase.filter(entry => !entry.source || entry.source !== "gemini-learned").length;
+      const apiCount = knowledgeBase.filter(entry => entry.source === "gemini-learned").length;
+      dataCount.textContent = `Total: ${knowledgeBase.length} | Manual: ${manualCount} | API Learned: ${apiCount} | Showing: ${filteredData.length}`;
+      
+      allDataList.innerHTML = "";
+      if (filteredData.length === 0) {
+        allDataList.innerHTML = '<div class="hint">No data matches the current filter.</div>';
+        return;
+      }
+      
+      // Sort by source and then by ID (newest first)
+      const sortedData = filteredData.slice().sort((a, b) => {
+        // First sort by source (manual first, then API learned)
+        const aSource = a.source || "manual";
+        const bSource = b.source || "manual";
+        if (aSource !== bSource) {
+          return aSource === "manual" ? -1 : 1;
+        }
+        // Then sort by ID (newest first)
+        return b.id - a.id;
+      });
+      
+      for (const entry of sortedData) {
+        const item = document.createElement("div");
+        item.className = "data-item";
+        
+        // Determine source info
+        const isApiLearned = entry.source === "gemini-learned";
+        const sourceIcon = isApiLearned ? "🤖" : "👤";
+        const sourceText = isApiLearned ? "API Learned" : "Manual Entry";
+        const sourceColor = isApiLearned ? "var(--accent2)" : "var(--accent1)";
+        
+        // Build enhanced display with source information
+        let detailsHtml = `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <div style="font-weight:700;font-size:18px;">${escapeHtml(entry.disease)}</div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span style="font-size:13px;color:${sourceColor};background:rgba(255,255,255,0.05);padding:4px 8px;border-radius:8px;">
+                ${sourceIcon} ${sourceText}
+              </span>
+              <span style="font-size:13px;color:var(--muted);">#${entry.id}</span>
+            </div>
+          </div>
+          
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px;">
+            <div style="font-size:15px;">
+              <strong style="color:var(--accent3);">Category:</strong> ${entry.category || 'N/A'}
+            </div>
+            <div style="font-size:15px;">
+              <strong style="color:var(--accent3);">Severity:</strong> ${entry.severity || 'N/A'}
+            </div>
+          </div>
+          
+          <div style="margin-bottom:8px;">
+            <strong style="font-size:15px;color:var(--accent1);">Symptoms:</strong>
+            <div style="font-size:14px;color:var(--muted);margin-top:4px;line-height:1.4;">${escapeHtml(entry.symptoms.join(", "))}</div>
+          </div>`;
+        
+        if (entry.redFlags && entry.redFlags.length > 0) {
+          detailsHtml += `
+            <div style="margin-bottom:8px;">
+              <strong style="font-size:15px;color:#fca5a5;">🚩 Red Flags:</strong>
+              <div style="font-size:14px;color:#fca5a5;margin-top:4px;line-height:1.4;">${escapeHtml(entry.redFlags.join(", "))}</div>
+            </div>`;
+        }
+        
+        if (entry.treatment && entry.treatment.trim()) {
+          detailsHtml += `
+            <div style="margin-bottom:8px;">
+              <strong style="font-size:15px;color:var(--accent2);">Treatment:</strong>
+              <div style="font-size:14px;color:var(--muted);margin-top:4px;line-height:1.4;">${escapeHtml(entry.treatment.substring(0, 150))}${entry.treatment.length > 150 ? '...' : ''}</div>
+            </div>`;
+        }
+        
+        if (entry.prevention && entry.prevention.trim()) {
+          detailsHtml += `
+            <div style="margin-bottom:8px;">
+              <strong style="font-size:15px;color:var(--accent1);">Prevention:</strong>
+              <div style="font-size:14px;color:var(--muted);margin-top:4px;line-height:1.4;">${escapeHtml(entry.prevention.substring(0, 120))}${entry.prevention.length > 120 ? '...' : ''}</div>
+            </div>`;
+        }
+        
+        if (entry.keywords && entry.keywords.length > 0) {
+          detailsHtml += `
+            <div style="margin-bottom:8px;">
+              <strong style="font-size:15px;color:var(--accent3);">Keywords:</strong>
+              <div style="font-size:13px;color:var(--muted);margin-top:4px;line-height:1.4;">${escapeHtml(entry.keywords.slice(0, 10).join(", "))}${entry.keywords.length > 10 ? '...' : ''}</div>
+            </div>`;
+        }
+        
+        // Show response preview for API learned entries
+        if (isApiLearned && entry.response) {
+          detailsHtml += `
+            <div style="margin-top:10px;padding:10px;background:rgba(125,211,252,0.05);border-radius:6px;border-left:3px solid var(--accent2);">
+              <strong style="font-size:14px;color:var(--accent2);">API Response Preview:</strong>
+              <div style="font-size:13px;color:var(--muted);margin-top:4px;font-style:italic;line-height:1.4;">${escapeHtml(entry.response.substring(0, 200))}${entry.response.length > 200 ? '...' : ''}</div>
+            </div>`;
+        }
+        
+        item.innerHTML = detailsHtml;
+        allDataList.appendChild(item);
+      }
+    }
+
+    // Close admin when clicking outside panel (friendly behavior)
+    window.addEventListener("pointerdown", (e) => {
+      if (!adminPanel.classList.contains("open")) return;
+      const target = e.target;
+      if (!adminPanel.contains(target) && !adminToggle.contains(target) && !quickAdmin.contains(target)) {
+        // do not silently close if user typed in password - we will close anyway
+        closeAdminPanel();
+      }
+    });
+    
+    function closeAdminPanel() {
+      adminPanel.classList.remove("open");
+      adminPanel.setAttribute("aria-hidden", "true");
+      dataViewer.style.display = "none";
+      if (typeof allDataViewer !== 'undefined') {
+        allDataViewer.style.display = "none";
+      }
+      dataList.innerHTML = "";
+      if (typeof allDataList !== 'undefined') {
+        allDataList.innerHTML = "";
+      }
+    }
+
+    // Accessibility: trap Escape to close admin
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (adminPanel.classList.contains("open")) closeAdminPanel();
+      }
+    });
+
+    // ---------------------------
+    // Entrance Animation System
+    // ---------------------------
+    
+    // Initialize entrance animation when page loads
+    function initEntranceAnimation() {
+      const container = document.querySelector('.container');
+      const sidebar = document.querySelector('.sidebar');
+      const chatArea = document.querySelector('.chat-area');
+      
+      // Trigger the main container animation
+      setTimeout(() => {
+        container.classList.add('loaded');
+      }, 100);
+      
+      // Trigger staggered animations for sidebar and chat area
+      setTimeout(() => {
+        sidebar.classList.add('animate');
+      }, 300);
+      
+      setTimeout(() => {
+        chatArea.classList.add('animate');
+      }, 500);
+      
+      // Welcome message is now handled in the main initialization
+      // Removed duplicate welcome message
+    }
+    
+    // Initialize animations when DOM is ready
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initEntranceAnimation);
+    } else {
+      // DOM is already loaded
+      initEntranceAnimation();
+    }
+
+    // ---------------------------
+    // AI Cursor Following Effect
+    // ---------------------------
+    
+    // Initialize cursor following effect
+    function initCursorEffect() {
+      const cursorGlow = document.querySelector('.cursor-glow');
+      const cursorTrail = document.querySelector('.cursor-trail');
+      const cursorTrail2 = document.querySelector('.cursor-trail-2');
+      
+      if (!cursorGlow || !cursorTrail || !cursorTrail2) return;
+      
+      let mouseX = 0;
+      let mouseY = 0;
+      let glowX = 0;
+      let glowY = 0;
+      let trailX = 0;
+      let trailY = 0;
+      let trail2X = 0;
+      let trail2Y = 0;
+      
+      // Track mouse movement
+      document.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+      });
+      
+      // Smooth animation loop
+      function animateCursor() {
+        // Main glow follows closely with slight easing
+        const glowEasing = 0.15;
+        glowX += (mouseX - glowX) * glowEasing;
+        glowY += (mouseY - glowY) * glowEasing;
+        
+        // First trail follows with more delay
+        const trailEasing = 0.08;
+        trailX += (mouseX - trailX) * trailEasing;
+        trailY += (mouseY - trailY) * trailEasing;
+        
+        // Second trail follows with even more delay
+        const trail2Easing = 0.05;
+        trail2X += (mouseX - trail2X) * trail2Easing;
+        trail2Y += (mouseY - trail2Y) * trail2Easing;
+        
+        // Update positions (offset by half width/height to center)
+        cursorGlow.style.transform = `translate(${glowX - 10}px, ${glowY - 10}px)`;
+        cursorTrail.style.transform = `translate(${trailX - 4}px, ${trailY - 4}px)`;
+        cursorTrail2.style.transform = `translate(${trail2X - 6}px, ${trail2Y - 6}px)`;
+        
+        requestAnimationFrame(animateCursor);
+      }
+      
+      // Start animation
+      animateCursor();
+      
+      // Hide cursor effects when mouse leaves window
+      document.addEventListener('mouseleave', () => {
+        cursorGlow.style.opacity = '0';
+        cursorTrail.style.opacity = '0';
+        cursorTrail2.style.opacity = '0';
+      });
+      
+      // Show cursor effects when mouse enters window
+      document.addEventListener('mouseenter', () => {
+        cursorGlow.style.opacity = '0.8';
+        cursorTrail.style.opacity = '0.7';
+        cursorTrail2.style.opacity = '0.5';
+      });
+      
+      // Enhanced interaction feedback
+      const interactiveElements = document.querySelectorAll('button, input, textarea, select, .admin-btn, .send-btn, .calc-btn');
+      
+      interactiveElements.forEach(element => {
+        element.addEventListener('mouseenter', () => {
+          cursorGlow.style.transform += ' scale(1.3)';
+          cursorGlow.style.animationDuration = '1s';
+        });
+        
+        element.addEventListener('mouseleave', () => {
+          cursorGlow.style.transform = cursorGlow.style.transform.replace(' scale(1.3)', '');
+          cursorGlow.style.animationDuration = '2s';
+        });
+      });
+    }
+    
+    // Initialize cursor effect when DOM is ready
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initCursorEffect);
+    } else {
+      initCursorEffect();
+    }
+
+    // ---------------------------
+    // Developer note comments:
+    // - knowledgeBase is runtime-only; nothing is stored persistently.
+    // - The matcher is intentionally conservative: it counts phrase matches and symptom tokens.
+    // - All user-facing strings from the bot are prefixed with "Avatar:".
+    // - No window.alert/confirm are used; all feedback is shown in UI.
+    // ---------------------------
+
+  </script>
+</body>
+</html>
